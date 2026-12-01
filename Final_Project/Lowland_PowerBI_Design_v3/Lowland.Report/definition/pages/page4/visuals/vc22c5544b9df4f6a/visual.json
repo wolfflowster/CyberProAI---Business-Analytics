@@ -1,0 +1,326 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "vc22c5544b9df4f6a",
+  "position": {
+    "x": 805,
+    "y": 660,
+    "z": 10,
+    "height": 345,
+    "width": 780,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Candidates"
+                    }
+                  },
+                  "Property": "name"
+                }
+              },
+              "queryRef": "Candidates.name",
+              "nativeQueryRef": "name",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Candidates"
+                    }
+                  },
+                  "Property": "Overall_Rank"
+                }
+              },
+              "queryRef": "Candidates.Overall_Rank",
+              "nativeQueryRef": "Overall_Rank",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Candidates"
+                    }
+                  },
+                  "Property": "Performance_Focused_Rank"
+                }
+              },
+              "queryRef": "Candidates.Performance_Focused_Rank",
+              "nativeQueryRef": "Performance_Focused_Rank",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Candidates"
+                    }
+                  },
+                  "Property": "Long_Term_Potential_Rank"
+                }
+              },
+              "queryRef": "Candidates.Long_Term_Potential_Rank",
+              "nativeQueryRef": "Long_Term_Potential_Rank",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Candidates"
+                    }
+                  },
+                  "Property": "Budget_Efficient_Rank"
+                }
+              },
+              "queryRef": "Candidates.Budget_Efficient_Rank",
+              "nativeQueryRef": "Budget_Efficient_Rank",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Candidates"
+                    }
+                  },
+                  "Property": "Market_Value_EUR_M"
+                }
+              },
+              "queryRef": "Candidates.Market_Value_EUR_M",
+              "nativeQueryRef": "Market_Value_EUR_M",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Candidates"
+                    }
+                  },
+                  "Property": "Remaining_Budget_EUR_M"
+                }
+              },
+              "queryRef": "Candidates.Remaining_Budget_EUR_M",
+              "nativeQueryRef": "Remaining_Budget_EUR_M",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sensitivity and nominal budget scenarios'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17354E'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CBD7E2'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "749186df48c7eaad73b9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Candidates"
+              }
+            },
+            "Property": "name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c1631efce62bbe83a3d4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Candidates"
+              }
+            },
+            "Property": "Overall_Rank"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2f06eadc815064533369",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Candidates"
+              }
+            },
+            "Property": "Performance_Focused_Rank"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "bda26e0c498437fa18e0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Candidates"
+              }
+            },
+            "Property": "Long_Term_Potential_Rank"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "02da516075fdb5f8b88a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Candidates"
+              }
+            },
+            "Property": "Budget_Efficient_Rank"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "22cf64db7495f5ae9e02",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Candidates"
+              }
+            },
+            "Property": "Market_Value_EUR_M"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d0baf3804be84a8b9b8e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Candidates"
+              }
+            },
+            "Property": "Remaining_Budget_EUR_M"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Power BI local cache
+**/.pbi/
+**/cache.abf
+**/localSettings.json
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+~$*
+
+# Duplicate archives
+*.zip

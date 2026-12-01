@@ -1,0 +1,2184 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Players\",\"Competitions\",\"Eligible\",\"Historical\",\"LeaguePerformance\",\"LeagueSummary\",\"AgeValue\",\"PeakAge\",\"Candidates\",\"History\",\"Methods\",\"Ranks\",\"Finalists\",\"Consistency\",\"Correlations\",\"AgeGrowth\",\"Budget\",\"Scouting\",\"DataFolder\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"C:\\Users\\wolff\\CyberPro2026\\Final_Project\\Lowland_PowerBI_Design_v3\\Data\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "277c23e2-0dca-43a7-a348-a0b4355e6814"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "9f064f82-d771-41f2-9845-01466a5b64e7",
+        "fromColumn": "player_id",
+        "fromTable": "Eligible",
+        "toColumn": "player_id",
+        "toTable": "Players"
+      },
+      {
+        "name": "c0d1b5fb-d308-45b3-aaa3-b15dc4679ed3",
+        "fromColumn": "player_id",
+        "fromTable": "Historical",
+        "toColumn": "player_id",
+        "toTable": "Players"
+      },
+      {
+        "name": "ee5168fd-65be-43f4-9795-5ca46bd6c42b",
+        "fromColumn": "player_id",
+        "fromTable": "LeaguePerformance",
+        "toColumn": "player_id",
+        "toTable": "Players"
+      },
+      {
+        "name": "fb1a2e4e-044a-4400-96f8-cf4b51f3b480",
+        "fromColumn": "player_id",
+        "fromTable": "Scouting",
+        "toColumn": "player_id",
+        "toTable": "Players"
+      },
+      {
+        "name": "bb3d136f-b2b8-418f-8c98-a82a70c43179",
+        "fromColumn": "player_id",
+        "fromTable": "Candidates",
+        "toColumn": "player_id",
+        "toTable": "Players"
+      },
+      {
+        "name": "d92d1183-b63f-4cf5-82aa-87855e7a6f36",
+        "fromColumn": "player_id",
+        "fromTable": "History",
+        "toColumn": "player_id",
+        "toTable": "Players"
+      },
+      {
+        "name": "812fabd3-61ab-4f2b-b72c-51eebe275058",
+        "fromColumn": "competition_id",
+        "fromTable": "LeaguePerformance",
+        "toColumn": "competition_id",
+        "toTable": "Competitions"
+      },
+      {
+        "name": "3986a2fb-437b-41b7-a926-140b1bf1d709",
+        "fromColumn": "competition_id",
+        "fromTable": "Scouting",
+        "toColumn": "competition_id",
+        "toTable": "Competitions"
+      },
+      {
+        "name": "6e90db6c-e10b-4652-88ac-a373367b4e98",
+        "fromColumn": "competition_id",
+        "fromTable": "LeagueSummary",
+        "toColumn": "competition_id",
+        "toTable": "Competitions"
+      }
+    ],
+    "sourceQueryCulture": "ru-RU",
+    "tables": [
+      {
+        "name": "Players",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "player_id",
+            "dataType": "int64",
+            "lineageTag": "b0fa2616-6937-43ca-981e-ad3ac4795892",
+            "sourceColumn": "player_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "name",
+            "dataType": "string",
+            "lineageTag": "31055fb0-a795-40c1-a71d-6cc9f0ca63e9",
+            "sourceColumn": "name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "position",
+            "dataType": "string",
+            "lineageTag": "137534e4-ff55-44d9-97b5-1b637aedd17c",
+            "sourceColumn": "position",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sub_position",
+            "dataType": "string",
+            "lineageTag": "4c649be3-d1db-40d7-91b0-7ca58f29fee6",
+            "sourceColumn": "sub_position",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "ffb05db1-da56-4fcf-ad05-a260f831d7eb",
+        "partitions": [
+          {
+            "name": "Players",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\Players.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"player_id\", Int64.Type}, {\"name\", type text}, {\"position\", type text}, {\"sub_position\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Competitions",
+        "columns": [
+          {
+            "name": "competition_id",
+            "dataType": "string",
+            "lineageTag": "37ab94e0-e414-42e0-b697-a555154f85ff",
+            "sourceColumn": "competition_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "name",
+            "dataType": "string",
+            "lineageTag": "5593e381-2c76-4d78-81a7-fb19f32aead6",
+            "sourceColumn": "name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "country_name",
+            "dataType": "string",
+            "lineageTag": "f6b40858-0267-48ee-9da8-de4098a52b90",
+            "sourceColumn": "country_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "7cab6776-5451-4e03-bf3a-707236b219f1",
+        "partitions": [
+          {
+            "name": "Competitions",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\Competitions.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"competition_id\", type text}, {\"name\", type text}, {\"country_name\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Eligible",
+        "columns": [
+          {
+            "name": "player_id",
+            "dataType": "int64",
+            "lineageTag": "45d1b1c9-8337-4cd1-a5aa-19ca96b47b47",
+            "sourceColumn": "player_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "name",
+            "dataType": "string",
+            "lineageTag": "70c64a4f-f940-4b85-a424-41f1195b4e4a",
+            "sourceColumn": "name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_of_birth",
+            "dataType": "string",
+            "lineageTag": "b845f859-0f46-4288-81a1-28b5139e9eb3",
+            "sourceColumn": "date_of_birth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "season",
+            "dataType": "int64",
+            "lineageTag": "3e6cb9e7-6a00-4f18-98e6-d23520c20c49",
+            "sourceColumn": "season",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Goals",
+            "dataType": "int64",
+            "lineageTag": "303c23e9-487b-44ec-a2b9-fa32bc343f80",
+            "sourceColumn": "Total_Goals",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Assists",
+            "dataType": "int64",
+            "lineageTag": "7630ffff-2e9e-44ac-8191-cd1081b21981",
+            "sourceColumn": "Total_Assists",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Minutes",
+            "dataType": "int64",
+            "lineageTag": "097618ac-9bca-473f-bd79-cc079a474f52",
+            "sourceColumn": "Total_Minutes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Matches",
+            "dataType": "int64",
+            "lineageTag": "571db4ff-58f3-4596-b951-61d6649068dd",
+            "sourceColumn": "Matches",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "First_Match_Date",
+            "dataType": "string",
+            "lineageTag": "41927893-5478-4bbf-979b-2d4ba39c13da",
+            "sourceColumn": "First_Match_Date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Last_Match_Date",
+            "dataType": "string",
+            "lineageTag": "f3ebe5aa-d6b9-475f-a58f-e0f126f23f5d",
+            "sourceColumn": "Last_Match_Date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goals_Per_90",
+            "dataType": "double",
+            "lineageTag": "2445e55b-b3a5-4d6e-8cb8-6ae0eb0b4a94",
+            "sourceColumn": "Goals_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Assists_Per_90",
+            "dataType": "double",
+            "lineageTag": "759979a0-b1af-403e-8c3c-0df57f1dad48",
+            "sourceColumn": "Assists_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date",
+            "dataType": "string",
+            "lineageTag": "6affdffa-e65b-4269-8a6a-7422aa43a046",
+            "sourceColumn": "date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "market_value_in_eur",
+            "dataType": "int64",
+            "lineageTag": "fea5811c-055b-4481-86ec-aecf2a6c9c7c",
+            "sourceColumn": "market_value_in_eur",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Age",
+            "dataType": "double",
+            "lineageTag": "08f321c7-7ad8-4c41-9a8c-cf9e996d18b3",
+            "sourceColumn": "Age",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Valuation_Age_Days",
+            "dataType": "int64",
+            "lineageTag": "551826a6-091c-43b6-9d45-112a0657d26a",
+            "sourceColumn": "Valuation_Age_Days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Performance_Age_Days",
+            "dataType": "int64",
+            "lineageTag": "3fc6eb9a-0c6f-4cde-8e89-2bba5dc0cfd1",
+            "sourceColumn": "Performance_Age_Days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Reference_Based",
+            "dataType": "boolean",
+            "lineageTag": "310c9205-f1d4-48c8-b877-d15e6f1c5e06",
+            "sourceColumn": "Reference_Based",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Statistical_Based",
+            "dataType": "boolean",
+            "lineageTag": "160d2b1d-abd2-4515-9b48-dfd4614dcf26",
+            "sourceColumn": "Statistical_Based",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Market_Value_EUR_M",
+            "dataType": "double",
+            "lineageTag": "bb5f4498-4e91-4403-85ba-aecf97819d2b",
+            "sourceColumn": "Market_Value_EUR_M",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "ec2ce066-8c69-49d9-be7e-8637d71a89b0",
+        "partitions": [
+          {
+            "name": "Eligible",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\Eligible.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"player_id\", Int64.Type}, {\"name\", type text}, {\"date_of_birth\", type text}, {\"season\", Int64.Type}, {\"Total_Goals\", Int64.Type}, {\"Total_Assists\", Int64.Type}, {\"Total_Minutes\", Int64.Type}, {\"Matches\", Int64.Type}, {\"First_Match_Date\", type text}, {\"Last_Match_Date\", type text}, {\"Goals_Per_90\", type number}, {\"Assists_Per_90\", type number}, {\"date\", type text}, {\"market_value_in_eur\", Int64.Type}, {\"Age\", type number}, {\"Valuation_Age_Days\", Int64.Type}, {\"Performance_Age_Days\", Int64.Type}, {\"Reference_Based\", type logical}, {\"Statistical_Based\", type logical}, {\"Market_Value_EUR_M\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Historical",
+        "columns": [
+          {
+            "name": "player_id",
+            "dataType": "int64",
+            "lineageTag": "146011c2-fdd9-406b-875a-de7ef8366403",
+            "sourceColumn": "player_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "player_name",
+            "dataType": "string",
+            "lineageTag": "1f774c19-cedc-4b59-b4d1-6d2a49891536",
+            "sourceColumn": "player_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "season_analysis",
+            "dataType": "int64",
+            "lineageTag": "f610c283-55b8-4a26-b215-4fdd6c6646d9",
+            "sourceColumn": "season_analysis",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "position",
+            "dataType": "string",
+            "lineageTag": "7813796d-1343-4040-a786-452bc5ee02b1",
+            "sourceColumn": "position",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sub_position",
+            "dataType": "string",
+            "lineageTag": "dd22f147-be82-4912-868c-a5a20c950432",
+            "sourceColumn": "sub_position",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Age_At_Valuation",
+            "dataType": "int64",
+            "lineageTag": "1ce4676f-e643-4a40-9bae-a98ae0c49f76",
+            "sourceColumn": "Age_At_Valuation",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Goals",
+            "dataType": "int64",
+            "lineageTag": "2b3cdb5e-326e-4390-9c74-664bf7842431",
+            "sourceColumn": "Total_Goals",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Assists",
+            "dataType": "int64",
+            "lineageTag": "9563569e-218d-4493-bd50-9300cad71d31",
+            "sourceColumn": "Total_Assists",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Minutes",
+            "dataType": "int64",
+            "lineageTag": "3c32e35d-4c91-42fe-bc0f-b4d8f193e8b3",
+            "sourceColumn": "Total_Minutes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goals_Per_90",
+            "dataType": "double",
+            "lineageTag": "19e51baf-f5c9-4201-8f07-fccc3fc21918",
+            "sourceColumn": "Goals_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goal_Contributions_Per_90",
+            "dataType": "double",
+            "lineageTag": "a1e238e3-25ac-4887-b92d-6bbeaca3861a",
+            "sourceColumn": "Goal_Contributions_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Market_Value_EUR",
+            "dataType": "double",
+            "lineageTag": "efc31f60-5bdf-4a7b-a98a-bdcc37e17051",
+            "sourceColumn": "Market_Value_EUR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goals_Per_EUR1M",
+            "dataType": "double",
+            "lineageTag": "811f7e87-1a21-4d90-b4d3-34f9ce835122",
+            "sourceColumn": "Goals_Per_EUR1M",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goal_Contributions_Per_EUR1M",
+            "dataType": "double",
+            "lineageTag": "ccd789b9-bbf2-42c7-9715-9fa2485a9975",
+            "sourceColumn": "Goal_Contributions_Per_EUR1M",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "319459b4-bb54-465f-bd9a-841cf4f1ed19",
+        "partitions": [
+          {
+            "name": "Historical",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\Historical.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"player_id\", Int64.Type}, {\"player_name\", type text}, {\"season_analysis\", Int64.Type}, {\"position\", type text}, {\"sub_position\", type text}, {\"Age_At_Valuation\", Int64.Type}, {\"Total_Goals\", Int64.Type}, {\"Total_Assists\", Int64.Type}, {\"Total_Minutes\", Int64.Type}, {\"Goals_Per_90\", type number}, {\"Goal_Contributions_Per_90\", type number}, {\"Market_Value_EUR\", type number}, {\"Goals_Per_EUR1M\", type number}, {\"Goal_Contributions_Per_EUR1M\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "LeaguePerformance",
+        "columns": [
+          {
+            "name": "player_id",
+            "dataType": "int64",
+            "lineageTag": "2a5fae36-dbc6-4332-b3b6-38df81fc765c",
+            "sourceColumn": "player_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "player_name",
+            "dataType": "string",
+            "lineageTag": "67a526a8-0659-4e8f-add5-5be9a66b03d6",
+            "sourceColumn": "player_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "season_analysis",
+            "dataType": "int64",
+            "lineageTag": "770b72f0-8e2f-48f0-afe6-afb83271e9af",
+            "sourceColumn": "season_analysis",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "competition_id",
+            "dataType": "string",
+            "lineageTag": "c00bf75c-a403-4052-9923-21aa55920d2a",
+            "sourceColumn": "competition_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "League_Name",
+            "dataType": "string",
+            "lineageTag": "243ce226-2b29-4b65-ba2f-a1587deed37f",
+            "sourceColumn": "League_Name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "League_Country",
+            "dataType": "string",
+            "lineageTag": "098421be-6fae-45e2-b9e3-cb04bb6fb9ae",
+            "sourceColumn": "League_Country",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "position",
+            "dataType": "string",
+            "lineageTag": "5f80241f-4179-4970-ab8a-7525395fc1e5",
+            "sourceColumn": "position",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sub_position",
+            "dataType": "string",
+            "lineageTag": "06163253-e6e0-4b11-8e67-61f3291b814b",
+            "sourceColumn": "sub_position",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Age_At_Valuation",
+            "dataType": "int64",
+            "lineageTag": "b8a9ac9a-a0f6-464d-a12c-8609538cf589",
+            "sourceColumn": "Age_At_Valuation",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Goals",
+            "dataType": "int64",
+            "lineageTag": "c467c813-e195-4a41-bd94-f92200d83d97",
+            "sourceColumn": "Total_Goals",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Assists",
+            "dataType": "int64",
+            "lineageTag": "b3f76fbf-a07f-4e03-acf0-e4fcd098c5b5",
+            "sourceColumn": "Total_Assists",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Minutes",
+            "dataType": "int64",
+            "lineageTag": "79cf3ae2-0942-4002-93a5-3b72cf8eb6de",
+            "sourceColumn": "Total_Minutes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goals_Per_90",
+            "dataType": "double",
+            "lineageTag": "43544277-49d3-4876-9c74-03ff548fc18d",
+            "sourceColumn": "Goals_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goal_Contributions_Per_90",
+            "dataType": "double",
+            "lineageTag": "55b56af1-77b0-45b1-b8b5-4d23ccdc493b",
+            "sourceColumn": "Goal_Contributions_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Market_Value_EUR",
+            "dataType": "double",
+            "lineageTag": "ceebbe0a-9584-418f-9ca6-98d71f00177f",
+            "sourceColumn": "Market_Value_EUR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goals_Per_EUR1M",
+            "dataType": "double",
+            "lineageTag": "f76e681f-e842-4bd3-bb83-52967feaef02",
+            "sourceColumn": "Goals_Per_EUR1M",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goal_Contributions_Per_EUR1M",
+            "dataType": "double",
+            "lineageTag": "acec96c7-07c5-4932-8384-eb8627f6e96b",
+            "sourceColumn": "Goal_Contributions_Per_EUR1M",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "f75550b4-7191-45f8-8e3c-b50732fe5cd2",
+        "partitions": [
+          {
+            "name": "LeaguePerformance",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\LeaguePerformance.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"player_id\", Int64.Type}, {\"player_name\", type text}, {\"season_analysis\", Int64.Type}, {\"competition_id\", type text}, {\"League_Name\", type text}, {\"League_Country\", type text}, {\"position\", type text}, {\"sub_position\", type text}, {\"Age_At_Valuation\", Int64.Type}, {\"Total_Goals\", Int64.Type}, {\"Total_Assists\", Int64.Type}, {\"Total_Minutes\", Int64.Type}, {\"Goals_Per_90\", type number}, {\"Goal_Contributions_Per_90\", type number}, {\"Market_Value_EUR\", type number}, {\"Goals_Per_EUR1M\", type number}, {\"Goal_Contributions_Per_EUR1M\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "LeagueSummary",
+        "columns": [
+          {
+            "name": "competition_id",
+            "dataType": "string",
+            "lineageTag": "f8d978ac-958a-459e-873c-6b063e39d93c",
+            "sourceColumn": "competition_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "League_Country",
+            "dataType": "string",
+            "lineageTag": "71b863dc-0dcb-4fae-a652-ce02cd5e6dde",
+            "sourceColumn": "League_Country",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Observations",
+            "dataType": "int64",
+            "lineageTag": "270cdafd-e7a0-4f51-bbc8-ffa997c9ab33",
+            "sourceColumn": "Observations",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Unique_Players",
+            "dataType": "int64",
+            "lineageTag": "2f3d38db-d637-4adf-ba44-6c7a9e77d7d4",
+            "sourceColumn": "Unique_Players",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Observed_Seasons",
+            "dataType": "int64",
+            "lineageTag": "609af5b2-f4ed-41ec-b87d-0318720f0e49",
+            "sourceColumn": "Observed_Seasons",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Age",
+            "dataType": "double",
+            "lineageTag": "904abb1e-cd34-466d-b771-787f03015bda",
+            "sourceColumn": "Median_Age",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Market_Value_EUR",
+            "dataType": "double",
+            "lineageTag": "b9dd3b88-26cf-4a88-ad40-3f7a4bcb05d7",
+            "sourceColumn": "Median_Market_Value_EUR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Goals_Per_90",
+            "dataType": "double",
+            "lineageTag": "6a9afb77-8a70-41e1-862b-5072b5243e4c",
+            "sourceColumn": "Median_Goals_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_GA_Per_90",
+            "dataType": "double",
+            "lineageTag": "dc09f42d-9575-4908-b029-b3ca4929840c",
+            "sourceColumn": "Median_GA_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Goals_Per_EUR1M",
+            "dataType": "double",
+            "lineageTag": "8ee8b322-a99f-420a-bd4a-e17a2a1e7d64",
+            "sourceColumn": "Median_Goals_Per_EUR1M",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Within_Budget_Percent",
+            "dataType": "double",
+            "lineageTag": "7d2bd07f-7e18-427e-9417-c56e1865e6de",
+            "sourceColumn": "Within_Budget_Percent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Fully_Adjusted_Value_Ratio",
+            "dataType": "double",
+            "lineageTag": "54755b11-4b70-4ed9-b2ee-92865320d70a",
+            "sourceColumn": "Fully_Adjusted_Value_Ratio",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Adjusted_Value_Difference_Percent",
+            "dataType": "double",
+            "lineageTag": "4a4494e9-6757-4d21-94fb-6917b1d01755",
+            "sourceColumn": "Adjusted_Value_Difference_Percent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Value_Ratio_CI_Lower",
+            "dataType": "double",
+            "lineageTag": "2e956cda-b3b1-4559-9739-44b558ae0309",
+            "sourceColumn": "Value_Ratio_CI_Lower",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Value_Ratio_CI_Upper",
+            "dataType": "double",
+            "lineageTag": "36155c2d-44a8-435e-b3b9-252720e05965",
+            "sourceColumn": "Value_Ratio_CI_Upper",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Joint_Overlap_Percent",
+            "dataType": "double",
+            "lineageTag": "e7bd13ba-67f8-47ab-8b4e-970899976f68",
+            "sourceColumn": "Joint_Overlap_Percent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Joint_Overlap_Observations",
+            "dataType": "int64",
+            "lineageTag": "326414a9-1ce0-4859-8c45-a1f4646fc712",
+            "sourceColumn": "Joint_Overlap_Observations",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Market_Value_EUR_M",
+            "dataType": "double",
+            "lineageTag": "83e490a2-b54c-4bbb-8b46-75fc27fe8ee4",
+            "sourceColumn": "Median_Market_Value_EUR_M",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "05dbec74-3ce9-468d-8a49-9594027927de",
+        "partitions": [
+          {
+            "name": "LeagueSummary",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\LeagueSummary.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"competition_id\", type text}, {\"League_Country\", type text}, {\"Observations\", Int64.Type}, {\"Unique_Players\", Int64.Type}, {\"Observed_Seasons\", Int64.Type}, {\"Median_Age\", type number}, {\"Median_Market_Value_EUR\", type number}, {\"Median_Goals_Per_90\", type number}, {\"Median_GA_Per_90\", type number}, {\"Median_Goals_Per_EUR1M\", type number}, {\"Within_Budget_Percent\", type number}, {\"Fully_Adjusted_Value_Ratio\", type number}, {\"Adjusted_Value_Difference_Percent\", type number}, {\"Value_Ratio_CI_Lower\", type number}, {\"Value_Ratio_CI_Upper\", type number}, {\"Joint_Overlap_Percent\", type number}, {\"Joint_Overlap_Observations\", Int64.Type}, {\"Median_Market_Value_EUR_M\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "AgeValue",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "position",
+            "dataType": "string",
+            "lineageTag": "0196d41c-4b0b-4d78-9442-dea07ee20f42",
+            "sourceColumn": "position",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Age_At_Valuation",
+            "dataType": "int64",
+            "lineageTag": "b31f2be8-e565-41c8-b892-e1ce5d472946",
+            "sourceColumn": "Age_At_Valuation",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Market_Value_EUR",
+            "dataType": "double",
+            "lineageTag": "4e0f1eaf-53e8-4306-9434-29662c701da2",
+            "sourceColumn": "Median_Market_Value_EUR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Player_Count",
+            "dataType": "int64",
+            "lineageTag": "ca75556e-2f62-423d-891c-e518d8b4e9c9",
+            "sourceColumn": "Player_Count",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "e9ea7642-b0dd-489f-af79-dac203581df2",
+        "partitions": [
+          {
+            "name": "AgeValue",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\AgeValue.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"position\", type text}, {\"Age_At_Valuation\", Int64.Type}, {\"Median_Market_Value_EUR\", type number}, {\"Player_Count\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "PeakAge",
+        "columns": [
+          {
+            "name": "position",
+            "dataType": "string",
+            "lineageTag": "0992826a-2d0f-4976-9d2d-ada7184d1ee1",
+            "sourceColumn": "position",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Age_At_Valuation",
+            "dataType": "int64",
+            "lineageTag": "3fe8a8e7-b893-4359-8ba9-25187f3e876a",
+            "sourceColumn": "Age_At_Valuation",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Market_Value_EUR",
+            "dataType": "double",
+            "lineageTag": "82dec358-837e-4cb1-8444-f10a53b14af2",
+            "sourceColumn": "Median_Market_Value_EUR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Player_Count",
+            "dataType": "int64",
+            "lineageTag": "79a90a25-889d-49aa-9552-fe2519abec2f",
+            "sourceColumn": "Player_Count",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "bf23f199-71e7-46fb-a1eb-c4307824821a",
+        "partitions": [
+          {
+            "name": "PeakAge",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\PeakAge.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"position\", type text}, {\"Age_At_Valuation\", Int64.Type}, {\"Median_Market_Value_EUR\", type number}, {\"Player_Count\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Candidates",
+        "columns": [
+          {
+            "name": "name",
+            "dataType": "string",
+            "lineageTag": "d41e661d-bec3-4640-b3d2-56095e51ed02",
+            "sourceColumn": "name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Screening_Method",
+            "dataType": "string",
+            "lineageTag": "aa431cab-7098-4a0c-b547-d6ddd87a01ed",
+            "sourceColumn": "Screening_Method",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "season",
+            "dataType": "int64",
+            "lineageTag": "2b737c44-c483-48d5-8fbe-51bb48a12cb2",
+            "sourceColumn": "season",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Goals",
+            "dataType": "int64",
+            "lineageTag": "b1189cad-dd4f-43de-85dd-0544e1ca8cbe",
+            "sourceColumn": "Total_Goals",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Assists",
+            "dataType": "int64",
+            "lineageTag": "f769ba53-859c-40d1-a57e-3cdc910b7e23",
+            "sourceColumn": "Total_Assists",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goals_Per_90",
+            "dataType": "double",
+            "lineageTag": "43ec2595-94a5-4daf-ba9d-a9c7c5bfe4e5",
+            "sourceColumn": "Goals_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Assists_Per_90",
+            "dataType": "double",
+            "lineageTag": "645e8f25-74c2-42b9-aec3-c627b6a33aec",
+            "sourceColumn": "Assists_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goal_Contributions",
+            "dataType": "int64",
+            "lineageTag": "2827d65a-f42e-451f-b5d7-bec7def5d37a",
+            "sourceColumn": "Goal_Contributions",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Age",
+            "dataType": "double",
+            "lineageTag": "b3768bef-e99b-4a0d-8ec4-7c23722600cf",
+            "sourceColumn": "Age",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Market_Value_EUR_M",
+            "dataType": "double",
+            "lineageTag": "67a8f8c6-58e1-4bda-a08b-90e235836e6c",
+            "sourceColumn": "Market_Value_EUR_M",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goals_Per_Million_EUR",
+            "dataType": "double",
+            "lineageTag": "e9986516-245d-406c-8881-ec541dd08909",
+            "sourceColumn": "Goals_Per_Million_EUR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Contributions_Per_Million_EUR",
+            "dataType": "double",
+            "lineageTag": "7309d69b-1b26-4dab-b1d8-7c1946e036f4",
+            "sourceColumn": "Contributions_Per_Million_EUR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Performance_Age_Days",
+            "dataType": "int64",
+            "lineageTag": "8294a96c-4a94-4cfc-88a4-05ada85fb10b",
+            "sourceColumn": "Performance_Age_Days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Qualifying_Seasons",
+            "dataType": "int64",
+            "lineageTag": "1e19f610-79ce-498e-b352-28aacb90cceb",
+            "sourceColumn": "Qualifying_Seasons",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Seasons_20_Plus_Goals",
+            "dataType": "int64",
+            "lineageTag": "5ba2c398-75ed-4dda-bd93-9aff79058c65",
+            "sourceColumn": "Seasons_20_Plus_Goals",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Profile_Similarity_Score",
+            "dataType": "double",
+            "lineageTag": "e66a555a-6f1a-441a-8095-a8927a8eebb6",
+            "sourceColumn": "Profile_Similarity_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goal_Contributions_Per_90",
+            "dataType": "double",
+            "lineageTag": "6d13f38a-974b-491c-bdd7-17e9a4c7bd80",
+            "sourceColumn": "Goal_Contributions_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Performance_Score",
+            "dataType": "double",
+            "lineageTag": "76bf9e7d-6434-4e58-b9ab-22814c5c727d",
+            "sourceColumn": "Performance_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Contributions_Score",
+            "dataType": "double",
+            "lineageTag": "feb9089e-61ad-4db4-b1e7-4fe01f1ded09",
+            "sourceColumn": "Contributions_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Consistency_Score",
+            "dataType": "double",
+            "lineageTag": "dd15d012-563b-4846-8ac2-1c269769719f",
+            "sourceColumn": "Consistency_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Age_Score",
+            "dataType": "double",
+            "lineageTag": "ccd4439b-5ce6-49cb-af62-a397f839d4a7",
+            "sourceColumn": "Age_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Value_Score",
+            "dataType": "double",
+            "lineageTag": "14661374-5ce0-485c-9dd4-03a033fca25e",
+            "sourceColumn": "Value_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Freshness_Score",
+            "dataType": "double",
+            "lineageTag": "e7bb4dbd-ca44-4444-9020-a46515a83b41",
+            "sourceColumn": "Freshness_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Overall_Score",
+            "dataType": "double",
+            "lineageTag": "b7535629-4b94-4aee-90dd-50761f8aa115",
+            "sourceColumn": "Overall_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Overall_Rank",
+            "dataType": "int64",
+            "lineageTag": "0b0ec748-b9db-49d6-a878-6260d9334192",
+            "sourceColumn": "Overall_Rank",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "player_id",
+            "dataType": "int64",
+            "lineageTag": "5d73bd5d-caf9-4125-b1cf-bd9adc1f39dd",
+            "sourceColumn": "player_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Minutes",
+            "dataType": "int64",
+            "lineageTag": "8f5cbc65-e0ea-4864-b337-cbc6e6687556",
+            "sourceColumn": "Total_Minutes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Performance_Focused_Rank",
+            "dataType": "int64",
+            "lineageTag": "da63647b-af1e-48f8-ac29-6e822dce081b",
+            "sourceColumn": "Performance_Focused_Rank",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Long_Term_Potential_Rank",
+            "dataType": "int64",
+            "lineageTag": "9b9be967-1f94-4b31-8011-efe97b2c45cb",
+            "sourceColumn": "Long_Term_Potential_Rank",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Budget_Efficient_Rank",
+            "dataType": "int64",
+            "lineageTag": "8f95acf5-6d41-4d8b-9a25-b93dc72a4c9f",
+            "sourceColumn": "Budget_Efficient_Rank",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Pareto",
+            "dataType": "boolean",
+            "lineageTag": "ea26bf26-be7e-4f7a-b4ae-2b4e5a4f76d9",
+            "sourceColumn": "Pareto",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Finalist",
+            "dataType": "boolean",
+            "lineageTag": "e945e07a-a809-4eb2-bd69-a93d26f778ce",
+            "sourceColumn": "Finalist",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Remaining_Budget_EUR_M",
+            "dataType": "double",
+            "lineageTag": "a6e9f988-db1b-4b33-bdd8-2882df5f5dfb",
+            "sourceColumn": "Remaining_Budget_EUR_M",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Recommendation",
+            "dataType": "string",
+            "lineageTag": "f1d44f52-776d-4b42-b3eb-5f91d76710dc",
+            "sourceColumn": "Recommendation",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "ac3c2648-3296-445f-a2e4-855da5b28a8c",
+        "measures": [
+          {
+            "name": "Weighted Score",
+            "expression": "MAX(Candidates[Overall_Score])",
+            "formatString": "0.00",
+            "lineageTag": "7a1f18bd-ce62-4705-9480-222c45d2d128"
+          },
+          {
+            "name": "Shortlisted Player Count",
+            "expression": [
+              "",
+              "COUNTROWS(Candidates)"
+            ],
+            "formatString": "0",
+            "lineageTag": "fec80078-b69e-47e7-b63b-14aa546ef6d4"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Candidates",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\Candidates.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"name\", type text}, {\"Screening_Method\", type text}, {\"season\", Int64.Type}, {\"Total_Goals\", Int64.Type}, {\"Total_Assists\", Int64.Type}, {\"Goals_Per_90\", type number}, {\"Assists_Per_90\", type number}, {\"Goal_Contributions\", Int64.Type}, {\"Age\", type number}, {\"Market_Value_EUR_M\", type number}, {\"Goals_Per_Million_EUR\", type number}, {\"Contributions_Per_Million_EUR\", type number}, {\"Performance_Age_Days\", Int64.Type}, {\"Qualifying_Seasons\", Int64.Type}, {\"Seasons_20_Plus_Goals\", Int64.Type}, {\"Profile_Similarity_Score\", type number}, {\"Goal_Contributions_Per_90\", type number}, {\"Performance_Score\", type number}, {\"Contributions_Score\", type number}, {\"Consistency_Score\", type number}, {\"Age_Score\", type number}, {\"Value_Score\", type number}, {\"Freshness_Score\", type number}, {\"Overall_Score\", type number}, {\"Overall_Rank\", Int64.Type}, {\"player_id\", Int64.Type}, {\"Total_Minutes\", Int64.Type}, {\"Performance_Focused_Rank\", Int64.Type}, {\"Long_Term_Potential_Rank\", Int64.Type}, {\"Budget_Efficient_Rank\", Int64.Type}, {\"Pareto\", type logical}, {\"Finalist\", type logical}, {\"Remaining_Budget_EUR_M\", type number}, {\"Recommendation\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "History",
+        "columns": [
+          {
+            "name": "player_id",
+            "dataType": "int64",
+            "lineageTag": "966c2c25-8fd4-4fb9-847d-0ee2ba50d0e5",
+            "sourceColumn": "player_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "name",
+            "dataType": "string",
+            "lineageTag": "331c5296-d5ec-4e4a-bcf8-9ac3d2041f14",
+            "sourceColumn": "name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_of_birth",
+            "dataType": "string",
+            "lineageTag": "7390c5cb-2c28-4388-a014-764d70b63158",
+            "sourceColumn": "date_of_birth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "season",
+            "dataType": "int64",
+            "lineageTag": "e93eeadc-474f-4b15-a5f6-88a97e062912",
+            "sourceColumn": "season",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Goals",
+            "dataType": "int64",
+            "lineageTag": "94c86777-8c60-48e1-b434-6f96f0aa5248",
+            "sourceColumn": "Total_Goals",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Assists",
+            "dataType": "int64",
+            "lineageTag": "7703cae0-e0d6-442d-b28f-fb9f3cdeb1f1",
+            "sourceColumn": "Total_Assists",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Minutes",
+            "dataType": "int64",
+            "lineageTag": "d0850a3d-0670-4027-b6c3-193219fd32e1",
+            "sourceColumn": "Total_Minutes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Matches",
+            "dataType": "int64",
+            "lineageTag": "b82d79fd-c680-435c-8f33-48f834de2d07",
+            "sourceColumn": "Matches",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "First_Match_Date",
+            "dataType": "string",
+            "lineageTag": "72a8496d-3d97-4310-ae5a-781b5467a699",
+            "sourceColumn": "First_Match_Date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Last_Match_Date",
+            "dataType": "string",
+            "lineageTag": "01a8d76a-8d79-487e-8696-93cdbc7e54d7",
+            "sourceColumn": "Last_Match_Date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goals_Per_90",
+            "dataType": "double",
+            "lineageTag": "548e160a-1e0e-4415-8db5-0d00193e6b4c",
+            "sourceColumn": "Goals_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Assists_Per_90",
+            "dataType": "double",
+            "lineageTag": "14a3d8f0-c3f7-4512-828d-f642fe8975b0",
+            "sourceColumn": "Assists_Per_90",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "9c02c3bb-b8bf-4e79-ab81-1865b99e1114",
+        "partitions": [
+          {
+            "name": "History",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\History.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"player_id\", Int64.Type}, {\"name\", type text}, {\"date_of_birth\", type text}, {\"season\", Int64.Type}, {\"Total_Goals\", Int64.Type}, {\"Total_Assists\", Int64.Type}, {\"Total_Minutes\", Int64.Type}, {\"Matches\", Int64.Type}, {\"First_Match_Date\", type text}, {\"Last_Match_Date\", type text}, {\"Goals_Per_90\", type number}, {\"Assists_Per_90\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Methods",
+        "columns": [
+          {
+            "name": "Screening_Method",
+            "dataType": "string",
+            "lineageTag": "97088f05-afb5-4a87-8eec-2af7e9bdacfd",
+            "sourceColumn": "Screening_Method",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Candidates",
+            "dataType": "int64",
+            "lineageTag": "9487dfde-db71-4878-acbb-40af738002f7",
+            "sourceColumn": "Candidates",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Goals",
+            "dataType": "double",
+            "lineageTag": "e961c1a9-ae05-4efe-bf96-d27b44a7d3fe",
+            "sourceColumn": "Median_Goals",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Goals_Per_90",
+            "dataType": "double",
+            "lineageTag": "a77076e7-4b8a-41aa-8b52-dcd34d735c8a",
+            "sourceColumn": "Median_Goals_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Assists",
+            "dataType": "double",
+            "lineageTag": "7d2fd74f-b2a1-437f-838e-c0ff5e993062",
+            "sourceColumn": "Median_Assists",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Assists_Per_90",
+            "dataType": "double",
+            "lineageTag": "0e3b67d1-cd73-459b-8168-902616019ea7",
+            "sourceColumn": "Median_Assists_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Age",
+            "dataType": "double",
+            "lineageTag": "a6b51769-b626-4dc1-be5c-c54a2a7c6d5d",
+            "sourceColumn": "Median_Age",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Market_Value_EUR",
+            "dataType": "double",
+            "lineageTag": "eac4df21-3005-44ba-9a70-9ba25e0caa3a",
+            "sourceColumn": "Median_Market_Value_EUR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Performance_Age_Days",
+            "dataType": "double",
+            "lineageTag": "cef19679-3b3f-4401-8c4f-61c4f6e54c6b",
+            "sourceColumn": "Median_Performance_Age_Days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Qualifying_Seasons",
+            "dataType": "double",
+            "lineageTag": "24341d51-9a0c-4ddf-ad2f-5b6102df05f2",
+            "sourceColumn": "Median_Qualifying_Seasons",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_20_Plus_Goal_Seasons",
+            "dataType": "double",
+            "lineageTag": "023bf4a2-c494-4910-9eb8-c57f34cff9f1",
+            "sourceColumn": "Median_20_Plus_Goal_Seasons",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Profile_Similarity",
+            "dataType": "double",
+            "lineageTag": "9f90e6f4-6553-4ba0-9c90-4c992240eb04",
+            "sourceColumn": "Median_Profile_Similarity",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "ef872498-abc0-4ea4-9640-5f9b574af313",
+        "partitions": [
+          {
+            "name": "Methods",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\Methods.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"Screening_Method\", type text}, {\"Candidates\", Int64.Type}, {\"Median_Goals\", type number}, {\"Median_Goals_Per_90\", type number}, {\"Median_Assists\", type number}, {\"Median_Assists_Per_90\", type number}, {\"Median_Age\", type number}, {\"Median_Market_Value_EUR\", type number}, {\"Median_Performance_Age_Days\", type number}, {\"Median_Qualifying_Seasons\", type number}, {\"Median_20_Plus_Goal_Seasons\", type number}, {\"Median_Profile_Similarity\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Ranks",
+        "columns": [
+          {
+            "name": "name",
+            "dataType": "string",
+            "lineageTag": "b020b514-d805-4b31-8a8f-cc206bff0af2",
+            "sourceColumn": "name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Overall_Rank",
+            "dataType": "int64",
+            "lineageTag": "94465091-2181-4bd0-adea-79f4b80e783e",
+            "sourceColumn": "Overall_Rank",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Performance_Focused_Rank",
+            "dataType": "int64",
+            "lineageTag": "e331b7af-5549-40b0-9259-b05a62fe5486",
+            "sourceColumn": "Performance_Focused_Rank",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Long_Term_Potential_Rank",
+            "dataType": "int64",
+            "lineageTag": "ba65a8ca-0731-44b7-aeb8-5933661afa47",
+            "sourceColumn": "Long_Term_Potential_Rank",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Budget_Efficient_Rank",
+            "dataType": "int64",
+            "lineageTag": "a470e038-7f44-4f45-9d2d-2a8b1147d488",
+            "sourceColumn": "Budget_Efficient_Rank",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "a2d31d9b-79d5-4063-a51e-7a6d4f5d7202",
+        "partitions": [
+          {
+            "name": "Ranks",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\Ranks.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"name\", type text}, {\"Overall_Rank\", Int64.Type}, {\"Performance_Focused_Rank\", Int64.Type}, {\"Long_Term_Potential_Rank\", Int64.Type}, {\"Budget_Efficient_Rank\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Finalists",
+        "columns": [
+          {
+            "name": "name",
+            "dataType": "string",
+            "lineageTag": "08e2650e-bc82-46f8-8044-23dd1918a465",
+            "sourceColumn": "name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Screening_Method",
+            "dataType": "string",
+            "lineageTag": "f9295aa6-530c-467b-a9e4-e971cfe3ae92",
+            "sourceColumn": "Screening_Method",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "season",
+            "dataType": "int64",
+            "lineageTag": "e99a5fd1-128a-41d5-a123-42ed7fec9b28",
+            "sourceColumn": "season",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Goals",
+            "dataType": "int64",
+            "lineageTag": "2936ea1b-0bb3-4532-9d62-cd926c1dd158",
+            "sourceColumn": "Total_Goals",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Assists",
+            "dataType": "int64",
+            "lineageTag": "d41df875-36b9-4b3e-95fb-38b3ef588be6",
+            "sourceColumn": "Total_Assists",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goals_Per_90",
+            "dataType": "double",
+            "lineageTag": "c05622af-e2f3-4798-ae8a-8ab073b8186b",
+            "sourceColumn": "Goals_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Assists_Per_90",
+            "dataType": "double",
+            "lineageTag": "0df08e92-0724-45f0-9c1c-b41198817854",
+            "sourceColumn": "Assists_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goal_Contributions",
+            "dataType": "int64",
+            "lineageTag": "e5bc07f2-c937-4186-bcd9-a7e6d1188fbd",
+            "sourceColumn": "Goal_Contributions",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Age",
+            "dataType": "double",
+            "lineageTag": "ce122eb8-6ff7-4209-81e6-b56be9a836e8",
+            "sourceColumn": "Age",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Market_Value_EUR_M",
+            "dataType": "double",
+            "lineageTag": "34a94401-c8e7-49ec-b37c-117ec54d7a30",
+            "sourceColumn": "Market_Value_EUR_M",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goals_Per_Million_EUR",
+            "dataType": "double",
+            "lineageTag": "c704ef50-08dd-4ac8-bf7d-ce781836df82",
+            "sourceColumn": "Goals_Per_Million_EUR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Contributions_Per_Million_EUR",
+            "dataType": "double",
+            "lineageTag": "78a06223-9c9e-4604-b0bb-2c617a4bf679",
+            "sourceColumn": "Contributions_Per_Million_EUR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Performance_Age_Days",
+            "dataType": "int64",
+            "lineageTag": "4fceec76-fa65-4a46-ab43-e1b39cd921d5",
+            "sourceColumn": "Performance_Age_Days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Qualifying_Seasons",
+            "dataType": "int64",
+            "lineageTag": "1ac0f8f2-9d3e-4e8b-a2fd-cb8cbd291b47",
+            "sourceColumn": "Qualifying_Seasons",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Seasons_20_Plus_Goals",
+            "dataType": "int64",
+            "lineageTag": "e571e160-5345-4349-a6dd-dacee541eac9",
+            "sourceColumn": "Seasons_20_Plus_Goals",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Profile_Similarity_Score",
+            "dataType": "double",
+            "lineageTag": "d3c90014-fdcb-4a2f-af3e-61403990f803",
+            "sourceColumn": "Profile_Similarity_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goal_Contributions_Per_90",
+            "dataType": "double",
+            "lineageTag": "99050343-d1db-4e5d-ab07-09a789537567",
+            "sourceColumn": "Goal_Contributions_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Performance_Score",
+            "dataType": "double",
+            "lineageTag": "298e99ab-0b11-46c2-9d0a-71bd6c352f9c",
+            "sourceColumn": "Performance_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Contributions_Score",
+            "dataType": "double",
+            "lineageTag": "e72e4ccd-b98c-4f8d-a9cc-62700e881cc8",
+            "sourceColumn": "Contributions_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Consistency_Score",
+            "dataType": "double",
+            "lineageTag": "bd2eb20a-7770-4a17-956b-78b566c6a591",
+            "sourceColumn": "Consistency_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Age_Score",
+            "dataType": "double",
+            "lineageTag": "4ffc9fa9-11b5-4c2e-b2c7-858d08f3dc07",
+            "sourceColumn": "Age_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Value_Score",
+            "dataType": "double",
+            "lineageTag": "78d68abb-142d-4793-a2e7-9a5a8a9f2f46",
+            "sourceColumn": "Value_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Freshness_Score",
+            "dataType": "double",
+            "lineageTag": "9bbad4e6-cd02-470c-8733-01f014661471",
+            "sourceColumn": "Freshness_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Overall_Score",
+            "dataType": "double",
+            "lineageTag": "577e9184-4f93-41b1-b53b-6487897edb2a",
+            "sourceColumn": "Overall_Score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Overall_Rank",
+            "dataType": "int64",
+            "lineageTag": "df28dfdf-5a1c-4b8d-b08c-d5fbcb639978",
+            "sourceColumn": "Overall_Rank",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Budget_Used_Percent",
+            "dataType": "double",
+            "lineageTag": "e745c321-87df-4208-941c-546e7092fe80",
+            "sourceColumn": "Budget_Used_Percent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Remaining_Budget_EUR_M",
+            "dataType": "double",
+            "lineageTag": "799bbffb-dc5a-4d31-bba2-77e7e9358d2f",
+            "sourceColumn": "Remaining_Budget_EUR_M",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "aba71b31-16bd-4b47-b31c-b9af9f22562b",
+        "partitions": [
+          {
+            "name": "Finalists",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\Finalists.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"name\", type text}, {\"Screening_Method\", type text}, {\"season\", Int64.Type}, {\"Total_Goals\", Int64.Type}, {\"Total_Assists\", Int64.Type}, {\"Goals_Per_90\", type number}, {\"Assists_Per_90\", type number}, {\"Goal_Contributions\", Int64.Type}, {\"Age\", type number}, {\"Market_Value_EUR_M\", type number}, {\"Goals_Per_Million_EUR\", type number}, {\"Contributions_Per_Million_EUR\", type number}, {\"Performance_Age_Days\", Int64.Type}, {\"Qualifying_Seasons\", Int64.Type}, {\"Seasons_20_Plus_Goals\", Int64.Type}, {\"Profile_Similarity_Score\", type number}, {\"Goal_Contributions_Per_90\", type number}, {\"Performance_Score\", type number}, {\"Contributions_Score\", type number}, {\"Consistency_Score\", type number}, {\"Age_Score\", type number}, {\"Value_Score\", type number}, {\"Freshness_Score\", type number}, {\"Overall_Score\", type number}, {\"Overall_Rank\", Int64.Type}, {\"Budget_Used_Percent\", type number}, {\"Remaining_Budget_EUR_M\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Consistency",
+        "columns": [
+          {
+            "name": "name",
+            "dataType": "string",
+            "lineageTag": "b2d00f9f-65b3-49f5-ba86-aca0d378fe4b",
+            "sourceColumn": "name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Qualifying_Seasons",
+            "dataType": "double",
+            "lineageTag": "616b9990-7e3d-482a-939b-cd4acd6410c6",
+            "sourceColumn": "Qualifying_Seasons",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Average_Goals",
+            "dataType": "double",
+            "lineageTag": "bd5a9b54-476e-4310-bfb2-d652f60b8fa2",
+            "sourceColumn": "Average_Goals",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Goals",
+            "dataType": "double",
+            "lineageTag": "f634c647-8e1e-46c1-96dc-27267988d78f",
+            "sourceColumn": "Median_Goals",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goals_Std",
+            "dataType": "double",
+            "lineageTag": "688b04a3-f0ed-4efe-87e7-c4b66a57c7f9",
+            "sourceColumn": "Goals_Std",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goals_CV",
+            "dataType": "double",
+            "lineageTag": "be60eea4-8f84-441c-8b43-c32078d29764",
+            "sourceColumn": "Goals_CV",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Last_Two_Seasons_Average",
+            "dataType": "double",
+            "lineageTag": "edbb8cd3-be6d-4716-a76b-a9d43c493e19",
+            "sourceColumn": "Last_Two_Seasons_Average",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "First_Season_Goals",
+            "dataType": "double",
+            "lineageTag": "c563a6d9-3573-427d-ab71-aea786401aef",
+            "sourceColumn": "First_Season_Goals",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Latest_Season_Goals",
+            "dataType": "double",
+            "lineageTag": "64968035-0534-4e02-9d27-4b7e3769c9f9",
+            "sourceColumn": "Latest_Season_Goals",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goal_Change",
+            "dataType": "double",
+            "lineageTag": "9f89837e-2a1e-464b-8fa1-a203d8980a61",
+            "sourceColumn": "Goal_Change",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "1ca74633-7178-4bbd-87c4-3e6dd38bbd3c",
+        "partitions": [
+          {
+            "name": "Consistency",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\Consistency.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"name\", type text}, {\"Qualifying_Seasons\", type number}, {\"Average_Goals\", type number}, {\"Median_Goals\", type number}, {\"Goals_Std\", type number}, {\"Goals_CV\", type number}, {\"Last_Two_Seasons_Average\", type number}, {\"First_Season_Goals\", type number}, {\"Latest_Season_Goals\", type number}, {\"Goal_Change\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Correlations",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Group",
+            "dataType": "string",
+            "lineageTag": "6426d5c2-099a-4adc-b707-af5851dfa86b",
+            "sourceColumn": "Group",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Metric",
+            "dataType": "string",
+            "lineageTag": "389f3aac-183a-4e62-b893-2e45c55840dc",
+            "sourceColumn": "Metric",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Metric_Label",
+            "dataType": "string",
+            "lineageTag": "aafb29a7-f8d1-44bf-b721-3eb0a76fc071",
+            "sourceColumn": "Metric_Label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Player_Season_Records",
+            "dataType": "int64",
+            "lineageTag": "eb2d9cb6-d7e6-4d54-b853-674a4dae8efc",
+            "sourceColumn": "Player_Season_Records",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Unique_Players",
+            "dataType": "int64",
+            "lineageTag": "d2fbf8dd-9c79-4ca7-8656-24e9c47bbf96",
+            "sourceColumn": "Unique_Players",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Pearson_Raw_Value",
+            "dataType": "double",
+            "lineageTag": "08b9053f-dc19-46c7-80ef-8d3fa3e22e7b",
+            "sourceColumn": "Pearson_Raw_Value",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Pearson_Log_Value",
+            "dataType": "double",
+            "lineageTag": "53b70c89-2027-49dc-bcd3-a0ba0e0d8947",
+            "sourceColumn": "Pearson_Log_Value",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Spearman_Value",
+            "dataType": "double",
+            "lineageTag": "3c62b881-3984-4697-8104-aaa2f4be135f",
+            "sourceColumn": "Spearman_Value",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Absolute_Spearman",
+            "dataType": "double",
+            "lineageTag": "e95578df-c77e-45af-81aa-9ea02aee6c60",
+            "sourceColumn": "Absolute_Spearman",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Pearson_Log_Interpretation",
+            "dataType": "string",
+            "lineageTag": "39188307-1c5e-4c1a-a3df-edddfad32479",
+            "sourceColumn": "Pearson_Log_Interpretation",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Spearman_Interpretation",
+            "dataType": "string",
+            "lineageTag": "edf7418c-7b6a-497f-a2cb-128a118ef100",
+            "sourceColumn": "Spearman_Interpretation",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sample_Status",
+            "dataType": "string",
+            "lineageTag": "c3bbf838-38d9-4e75-a667-ddebd9f582f6",
+            "sourceColumn": "Sample_Status",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "2ec0b36b-4e7a-48f3-8e68-2e9bfb504d48",
+        "partitions": [
+          {
+            "name": "Correlations",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\Correlations.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"Group\", type text}, {\"Metric\", type text}, {\"Metric_Label\", type text}, {\"Player_Season_Records\", Int64.Type}, {\"Unique_Players\", Int64.Type}, {\"Pearson_Raw_Value\", type number}, {\"Pearson_Log_Value\", type number}, {\"Spearman_Value\", type number}, {\"Absolute_Spearman\", type number}, {\"Pearson_Log_Interpretation\", type text}, {\"Spearman_Interpretation\", type text}, {\"Sample_Status\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "AgeGrowth",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "position",
+            "dataType": "string",
+            "lineageTag": "81f61da8-36b4-4920-98a3-b8ec664fa961",
+            "sourceColumn": "position",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Age_At_Valuation",
+            "dataType": "int64",
+            "lineageTag": "f7a42281-b6e9-4dbf-8ee5-bbea1d7c5483",
+            "sourceColumn": "Age_At_Valuation",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Median_Annual_Change_Percent",
+            "dataType": "double",
+            "lineageTag": "e158e3e0-d6cd-46e5-931f-f36b7ec3d181",
+            "sourceColumn": "Median_Annual_Change_Percent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Observations",
+            "dataType": "int64",
+            "lineageTag": "2438c177-3c98-4181-982a-94a07c1f0c98",
+            "sourceColumn": "Observations",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "3daf402f-7c5b-4368-9372-af1b83f60904",
+        "partitions": [
+          {
+            "name": "AgeGrowth",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\AgeGrowth.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"position\", type text}, {\"Age_At_Valuation\", Int64.Type}, {\"Median_Annual_Change_Percent\", type number}, {\"Observations\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Budget",
+        "columns": [
+          {
+            "name": "Budget_EUR_M",
+            "dataType": "int64",
+            "lineageTag": "b0d9895e-8b77-4944-8422-f091878a8cdb",
+            "sourceColumn": "Budget_EUR_M",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "ab8f503e-59c9-491c-bff8-2912bf850999",
+        "measures": [
+          {
+            "name": "Transfer Budget",
+            "expression": "MAX(Budget[Budget_EUR_M])",
+            "formatString": "€0\"M\"",
+            "lineageTag": "bb6764ec-3b36-4122-a6fc-7c7d79120ddf"
+          },
+          {
+            "name": "Eligible Players",
+            "expression": "DISTINCTCOUNT(Eligible[player_id])",
+            "formatString": "0",
+            "lineageTag": "fae4969a-551c-4bc8-a41a-00e0c87d2c81"
+          },
+          {
+            "name": "Shortlisted Players",
+            "expression": "COUNTROWS(Candidates)",
+            "formatString": "0",
+            "lineageTag": "be9d1599-7690-4f0f-a806-7c7ab142febe"
+          },
+          {
+            "name": "Pareto Players",
+            "expression": "CALCULATE(COUNTROWS(Candidates), Candidates[Pareto] = TRUE())",
+            "formatString": "0",
+            "lineageTag": "bbd4a39a-b4ff-4790-9f77-9674abc65d72"
+          },
+          {
+            "name": "Finalists Count",
+            "expression": "CALCULATE(COUNTROWS(Candidates), Candidates[Finalist] = TRUE())",
+            "formatString": "0",
+            "lineageTag": "9bbcebac-bb83-40cd-91c3-be30e45adc1f"
+          },
+          {
+            "name": "Latest 30 Goal Candidates",
+            "expression": "CALCULATE(COUNTROWS(Candidates), Candidates[Total_Goals] >= 30) + 0",
+            "formatString": "0",
+            "lineageTag": "ec843367-a752-4331-a165-f1573d2be402"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Budget",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\Budget.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"Budget_EUR_M\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Scouting",
+        "columns": [
+          {
+            "name": "player_id",
+            "dataType": "int64",
+            "lineageTag": "db0655e8-14b1-4db3-80a8-35392797f86a",
+            "sourceColumn": "player_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "player_name",
+            "dataType": "string",
+            "lineageTag": "059d161e-faad-42a5-9fbe-68f500ce70b3",
+            "sourceColumn": "player_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "season_analysis",
+            "dataType": "int64",
+            "lineageTag": "c9a21d46-0740-4e22-b44a-d5e8bbc55c22",
+            "sourceColumn": "season_analysis",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "competition_id",
+            "dataType": "string",
+            "lineageTag": "ab3a9901-6e38-48ac-9d31-3bb0a403cc31",
+            "sourceColumn": "competition_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "League_Name",
+            "dataType": "string",
+            "lineageTag": "aaeb841a-a700-4437-8b82-c42b9991ab97",
+            "sourceColumn": "League_Name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "League_Country",
+            "dataType": "string",
+            "lineageTag": "6d640adf-43dc-41da-bea7-0b5966745408",
+            "sourceColumn": "League_Country",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "position",
+            "dataType": "string",
+            "lineageTag": "af200b93-c74d-4475-ad89-d26d2747ff31",
+            "sourceColumn": "position",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sub_position",
+            "dataType": "string",
+            "lineageTag": "8dd84146-50e6-441d-ac5e-216bd9e4bb10",
+            "sourceColumn": "sub_position",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Age_At_Valuation",
+            "dataType": "double",
+            "lineageTag": "46faa7dc-2ba2-4272-baa7-c5eeba8167c3",
+            "sourceColumn": "Age_At_Valuation",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Goals",
+            "dataType": "int64",
+            "lineageTag": "7a8a4117-1c79-4190-ac72-d818c9c4a9a0",
+            "sourceColumn": "Total_Goals",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Assists",
+            "dataType": "int64",
+            "lineageTag": "c037a97c-f2d7-4474-97b9-d7da817c1d19",
+            "sourceColumn": "Total_Assists",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Minutes",
+            "dataType": "int64",
+            "lineageTag": "df430291-ee3d-4b2e-92a6-796ab1dd6716",
+            "sourceColumn": "Total_Minutes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goals_Per_90",
+            "dataType": "double",
+            "lineageTag": "1cfe23e4-9cc5-47e0-a3f0-951859455b0b",
+            "sourceColumn": "Goals_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goal_Contributions_Per_90",
+            "dataType": "double",
+            "lineageTag": "a7feccee-4e83-4861-a046-f34ff1de1539",
+            "sourceColumn": "Goal_Contributions_Per_90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Market_Value_EUR",
+            "dataType": "double",
+            "lineageTag": "40822a2f-f167-4005-a6a6-aebdbfdd72a1",
+            "sourceColumn": "Market_Value_EUR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goals_Per_EUR1M",
+            "dataType": "double",
+            "lineageTag": "995ebd5b-998a-4bbd-87d8-2e02c5fe6606",
+            "sourceColumn": "Goals_Per_EUR1M",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Goal_Contributions_Per_EUR1M",
+            "dataType": "double",
+            "lineageTag": "6f3b5588-3713-4433-a3b6-24b76a396831",
+            "sourceColumn": "Goal_Contributions_Per_EUR1M",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PlayerSeasonLeague",
+            "dataType": "string",
+            "lineageTag": "e282f184-cd7c-4913-914a-131376095693",
+            "sourceColumn": "PlayerSeasonLeague",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Market_Value_Band",
+            "dataType": "string",
+            "lineageTag": "3ec818a8-f008-4dba-a99b-a3f80edc31f9",
+            "sourceColumn": "Market_Value_Band",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "9ae9427f-2450-4652-a02f-3b2a7b47cc9f",
+        "measures": [
+          {
+            "name": "Players in Selection",
+            "expression": "DISTINCTCOUNT(Scouting[player_id])",
+            "formatString": "0",
+            "lineageTag": "d1f9cfab-ee29-4e2e-8950-3721e825e912"
+          },
+          {
+            "name": "Median Value",
+            "expression": "MEDIAN(Scouting[Market_Value_EUR])",
+            "formatString": "€#,0",
+            "lineageTag": "71892f98-dcde-4895-8591-4b5f4530d1e5"
+          },
+          {
+            "name": "Median G90",
+            "expression": "MEDIAN(Scouting[Goals_Per_90])",
+            "formatString": "0.00",
+            "lineageTag": "07c06c0f-02d0-4fcc-97cb-f912c3a0972e"
+          },
+          {
+            "name": "Median Age",
+            "expression": "MEDIAN(Scouting[Age_At_Valuation])",
+            "formatString": "0.0",
+            "lineageTag": "042290bc-bbc2-41e5-b585-937ba84c001b"
+          },
+          {
+            "name": "Median Goals per Million",
+            "expression": "MEDIAN(Scouting[Goals_Per_EUR1M])",
+            "formatString": "0.00",
+            "lineageTag": "bd99856f-d494-42fa-841f-f20d42b3afda"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Scouting",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\Scouting.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"player_id\", Int64.Type}, {\"player_name\", type text}, {\"season_analysis\", Int64.Type}, {\"competition_id\", type text}, {\"League_Name\", type text}, {\"League_Country\", type text}, {\"position\", type text}, {\"sub_position\", type text}, {\"Age_At_Valuation\", type number}, {\"Total_Goals\", Int64.Type}, {\"Total_Assists\", Int64.Type}, {\"Total_Minutes\", Int64.Type}, {\"Goals_Per_90\", type number}, {\"Goal_Contributions_Per_90\", type number}, {\"Market_Value_EUR\", type number}, {\"Goals_Per_EUR1M\", type number}, {\"Goal_Contributions_Per_EUR1M\", type number}, {\"PlayerSeasonLeague\", type text}, {\"Market_Value_Band\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

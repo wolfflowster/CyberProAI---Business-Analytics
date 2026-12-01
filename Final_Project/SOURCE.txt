@@ -1,0 +1,26 @@
+European football - Transfermarkt datasets (clubs, players, games, market values, transfers)
+============================================================================================
+
+Publisher:   transfermarkt-datasets project (David Cariboo), data scraped from Transfermarkt
+Source:      https://github.com/dcaribou/transfermarkt-datasets
+Licence:     CC0 1.0 (public domain dedication)
+Downloaded:  8 Nov 2026 by the course
+
+Attribution line for your README and last slide:
+  Source: transfermarkt-datasets (github.com/dcaribou/transfermarkt-datasets), CC0, data from transfermarkt.com.
+
+What the course changed:
+  - games: seasons 2022 onward (31,593 of 88,958); appearances: those games only (591,247 of 1,894,350).
+  - player_valuations: from 1 Jan 2020 (336,011 of 656,301); transfers: from 1 Jan 2020 (101,562 of 175,165).
+  - competitions, clubs and players are complete. Other tables in the project (game events, lineups) were left out.
+
+Files in this pack:
+  - appearances_2022_onward.csv
+  - clubs.csv
+  - competitions.csv
+  - games_2022_onward.csv
+  - player_valuations_2020_onward.csv
+  - players.csv
+  - transfers_2020_onward.csv
+
+Everything else is exactly as published - including its problems. Finding them is part of the job.

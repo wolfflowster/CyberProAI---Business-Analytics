@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Lowland"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e8c6a710-de42-4887-9ec7-fa32c13ede4d"
+  }
+}

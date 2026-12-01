@@ -1,0 +1,9 @@
+﻿Group,Metric,Metric_Label,Player_Season_Records,Unique_Players,Pearson_Raw_Value,Pearson_Log_Value,Spearman_Value,Absolute_Spearman,Pearson_Log_Interpretation,Spearman_Interpretation,Sample_Status
+All positions,Total_Minutes,Total Minutes,14357,7366,0.40371304946729547,0.42922979329063704,0.3915122167057558,0.3915122167057558,Moderate positive,Weak positive,Sufficient exploratory sample
+All positions,Goal_Contributions,Goal Contributions,14357,7366,0.45717278108430526,0.3972887621500366,0.3430313392684609,0.3430313392684609,Weak positive,Weak positive,Sufficient exploratory sample
+All positions,Total_Assists,Total Assists,14357,7366,0.39794121262345894,0.36845236250586,0.3230989788859528,0.3230989788859528,Weak positive,Weak positive,Sufficient exploratory sample
+All positions,Total_Goals,Total Goals,14357,7366,0.40369750960897877,0.33612279343185236,0.29068743195129954,0.29068743195129954,Weak positive,Weak positive,Sufficient exploratory sample
+All positions,Goal_Contributions_Per_90,Goal Contributions per 90,14357,7366,0.2825834024339301,0.2832772331481193,0.2519088448171081,0.2519088448171081,Weak positive,Weak positive,Sufficient exploratory sample
+All positions,Assists_Per_90,Assists per 90,14357,7366,0.23083457350163952,0.24938774915767087,0.24000085400966054,0.24000085400966054,Weak positive,Weak positive,Sufficient exploratory sample
+All positions,Analysis_Age,Age,14357,7366,-0.18369975700286967,-0.2636120387347929,-0.22639312475352044,0.22639312475352044,Weak negative,Weak negative,Sufficient exploratory sample
+All positions,Goals_Per_90,Goals per 90,14357,7366,0.2442798894090515,0.23323576715717637,0.21830893176731128,0.21830893176731128,Weak positive,Weak positive,Sufficient exploratory sample

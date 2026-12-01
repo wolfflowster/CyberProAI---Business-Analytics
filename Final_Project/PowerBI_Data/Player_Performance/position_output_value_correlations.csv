@@ -1,0 +1,33 @@
+﻿Group,Metric,Metric_Label,Player_Season_Records,Unique_Players,Pearson_Raw_Value,Pearson_Log_Value,Spearman_Value,Absolute_Spearman,Pearson_Log_Interpretation,Spearman_Interpretation,Sample_Status,position
+Attack,Total_Goals,Total Goals,3657,1945,0.5195542637577741,0.4728407860426192,0.4504167805203168,0.4504167805203168,Moderate positive,Moderate positive,Sufficient exploratory sample,Attack
+Attack,Total_Assists,Total Assists,3657,1945,0.4459212245015099,0.44157194195941374,0.42870962195900825,0.42870962195900825,Moderate positive,Moderate positive,Sufficient exploratory sample,Attack
+Attack,Total_Minutes,Total Minutes,3657,1945,0.47708488393834914,0.47440109137986936,0.42684578890597585,0.42684578890597585,Moderate positive,Moderate positive,Sufficient exploratory sample,Attack
+Attack,Goal_Contributions,Goal Contributions,3657,1945,0.5766619806398678,0.5397591769883786,0.5236998488042753,0.5236998488042753,Moderate positive,Moderate positive,Sufficient exploratory sample,Attack
+Attack,Goals_Per_90,Goals per 90,3657,1945,0.2997257344046825,0.3241150908812016,0.3130517565284594,0.3130517565284594,Weak positive,Weak positive,Sufficient exploratory sample,Attack
+Attack,Assists_Per_90,Assists per 90,3657,1945,0.23631866407762375,0.29155462278739974,0.29058880357223377,0.29058880357223377,Weak positive,Weak positive,Sufficient exploratory sample,Attack
+Attack,Goal_Contributions_Per_90,Goal Contributions per 90,3657,1945,0.3707852321876588,0.4191400709112209,0.4094358683516455,0.4094358683516455,Moderate positive,Moderate positive,Sufficient exploratory sample,Attack
+Attack,Analysis_Age,Age,3657,1945,-0.16274257393971775,-0.23035515920324576,-0.1963511450632067,0.1963511450632067,Weak negative,Very weak negative,Sufficient exploratory sample,Attack
+Defender,Total_Goals,Total Goals,5358,2694,0.25431321604170115,0.24381041023382866,0.21818397590933225,0.21818397590933225,Weak positive,Weak positive,Sufficient exploratory sample,Defender
+Defender,Total_Assists,Total Assists,5358,2694,0.25506620419215487,0.26593409323840667,0.23468997789183513,0.23468997789183513,Weak positive,Weak positive,Sufficient exploratory sample,Defender
+Defender,Total_Minutes,Total Minutes,5358,2694,0.4146996786648761,0.4358941923148858,0.39864733850646855,0.39864733850646855,Moderate positive,Weak positive,Sufficient exploratory sample,Defender
+Defender,Goal_Contributions,Goal Contributions,5358,2694,0.3131871886465609,0.315335944667822,0.2884374253116253,0.2884374253116253,Weak positive,Weak positive,Sufficient exploratory sample,Defender
+Defender,Goals_Per_90,Goals per 90,5358,2694,0.11562726891791858,0.12132439484225435,0.13601214418119614,0.13601214418119614,Very weak positive,Very weak positive,Sufficient exploratory sample,Defender
+Defender,Assists_Per_90,Assists per 90,5358,2694,0.13254068505277206,0.1599252074740497,0.15903522734569425,0.15903522734569425,Very weak positive,Very weak positive,Sufficient exploratory sample,Defender
+Defender,Goal_Contributions_Per_90,Goal Contributions per 90,5358,2694,0.16406763028709753,0.1877515024611946,0.17629819170781336,0.17629819170781336,Very weak positive,Very weak positive,Sufficient exploratory sample,Defender
+Defender,Analysis_Age,Age,5358,2694,-0.1901110799784702,-0.2768128475648063,-0.23847439010506818,0.23847439010506818,Weak negative,Weak negative,Sufficient exploratory sample,Defender
+Goalkeeper,Total_Goals,Total Goals,1137,600,0.008110115348123954,-0.004233409289173807,-0.010744691749506938,0.010744691749506938,Very weak negative,Very weak negative,Sufficient exploratory sample,Goalkeeper
+Goalkeeper,Total_Assists,Total Assists,1137,600,0.06361173206595996,0.06816453230134054,0.06420316082057995,0.06420316082057995,Very weak positive,Very weak positive,Sufficient exploratory sample,Goalkeeper
+Goalkeeper,Total_Minutes,Total Minutes,1137,600,0.4570577360434895,0.5000541614745785,0.48676350105552224,0.48676350105552224,Moderate positive,Moderate positive,Sufficient exploratory sample,Goalkeeper
+Goalkeeper,Goal_Contributions,Goal Contributions,1137,600,0.06382780942885985,0.06571563868081766,0.06085178597289293,0.06085178597289293,Very weak positive,Very weak positive,Sufficient exploratory sample,Goalkeeper
+Goalkeeper,Goals_Per_90,Goals per 90,1137,600,-0.012673706363833647,-0.021269026356515064,-0.010946736814271465,0.010946736814271465,Very weak negative,Very weak negative,Sufficient exploratory sample,Goalkeeper
+Goalkeeper,Assists_Per_90,Assists per 90,1137,600,0.023709666463321295,0.02354010955604669,0.057423603258378246,0.057423603258378246,Very weak positive,Very weak positive,Sufficient exploratory sample,Goalkeeper
+Goalkeeper,Goal_Contributions_Per_90,Goal Contributions per 90,1137,600,0.019703295509086755,0.017326088569173802,0.0529805900711692,0.0529805900711692,Very weak positive,Very weak positive,Sufficient exploratory sample,Goalkeeper
+Goalkeeper,Analysis_Age,Age,1137,600,-0.19679795942352318,-0.2745917252224933,-0.25849753650800245,0.25849753650800245,Weak negative,Weak negative,Sufficient exploratory sample,Goalkeeper
+Midfield,Total_Goals,Total Goals,4205,2127,0.39319284117502395,0.3503386858113094,0.3099884328838286,0.3099884328838286,Weak positive,Weak positive,Sufficient exploratory sample,Midfield
+Midfield,Total_Assists,Total Assists,4205,2127,0.4136164879522167,0.3881050997001295,0.3470908655220948,0.3470908655220948,Weak positive,Weak positive,Sufficient exploratory sample,Midfield
+Midfield,Total_Minutes,Total Minutes,4205,2127,0.45364838038621813,0.46818463474528704,0.42260024794514084,0.42260024794514084,Moderate positive,Moderate positive,Sufficient exploratory sample,Midfield
+Midfield,Goal_Contributions,Goal Contributions,4205,2127,0.4586728474810331,0.4193389359968006,0.37706090424927374,0.37706090424927374,Moderate positive,Weak positive,Sufficient exploratory sample,Midfield
+Midfield,Goals_Per_90,Goals per 90,4205,2127,0.21500615932964784,0.21258254572918076,0.2047965683788773,0.2047965683788773,Weak positive,Weak positive,Sufficient exploratory sample,Midfield
+Midfield,Assists_Per_90,Assists per 90,4205,2127,0.21489348514234555,0.23014724381515203,0.23012486923664277,0.23012486923664277,Weak positive,Weak positive,Sufficient exploratory sample,Midfield
+Midfield,Goal_Contributions_Per_90,Goal Contributions per 90,4205,2127,0.2587770961148568,0.26603561559149924,0.25077811306364167,0.25077811306364167,Weak positive,Weak positive,Sufficient exploratory sample,Midfield
+Midfield,Analysis_Age,Age,4205,2127,-0.18344154641445332,-0.231569141907778,-0.19938636314223174,0.19938636314223174,Weak negative,Very weak negative,Sufficient exploratory sample,Midfield

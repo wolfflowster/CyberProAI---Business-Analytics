@@ -1,0 +1,3 @@
+﻿Screening_Method,Candidates,Median_Goals,Median_Goals_Per_90,Median_Assists,Median_Assists_Per_90,Median_Age,Median_Market_Value_EUR,Median_Performance_Age_Days,Median_Qualifying_Seasons,Median_20_Plus_Goal_Seasons,Median_Profile_Similarity
+Reference-Based,11,11.0,0.4805491990846682,4.0,0.15075376884422112,25.0,2500000.0,32.0,1.0,0.0,49.25926185394446
+Statistical Performance-Based,4,23.0,0.6822805120329143,2.5,0.15808154692974932,26.0,18000000.0,11.5,4.0,2.5,

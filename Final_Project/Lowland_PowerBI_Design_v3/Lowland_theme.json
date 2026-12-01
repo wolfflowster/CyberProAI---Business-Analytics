@@ -1,0 +1,40 @@
+{
+  "name": "Lowland Athletic FC",
+  "dataColors": [
+    "#1D5275",
+    "#12A89D",
+    "#D6A64B",
+    "#637C99",
+    "#9DB8C9"
+  ],
+  "background": "#EDF2F7",
+  "foreground": "#132A42",
+  "tableAccent": "#1D5275",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "fontFamily": "Segoe UI",
+            "fontSize": 13,
+            "color": {
+              "solid": {
+                "color": "#132A42"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

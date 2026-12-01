@@ -1,0 +1,238 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1186.6077011392467,
+            "y": 552.04429148392444
+          },
+          "nodeIndex": "AgeGrowth",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1470.6077011392467,
+            "y": 552.04429148392444
+          },
+          "nodeIndex": "AgeValue",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1754.6077011392467,
+            "y": 516.04429148392444
+          },
+          "nodeIndex": "Budget",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 952.60770113924673,
+            "y": 311.73515710327888
+          },
+          "nodeIndex": "Candidates",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -50
+          },
+          "nodeIndex": "Competitions",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2038.6077011392467,
+            "y": 490.04429148392444
+          },
+          "nodeIndex": "Consistency",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2322.6077011392467,
+            "y": 490.04429148392444
+          },
+          "nodeIndex": "Correlations",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 132.866483724389,
+            "y": 784.81435623899222
+          },
+          "nodeIndex": "Eligible",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2606.6077011392467,
+            "y": 490.04429148392444
+          },
+          "nodeIndex": "Finalists",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 712.36989191296766,
+            "y": 664.709532551996
+          },
+          "nodeIndex": "Historical",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 422.48342272639979,
+            "y": 930.088582967849
+          },
+          "nodeIndex": "History",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.92430108225494,
+            "y": 41.761798327685938
+          },
+          "nodeIndex": "LeaguePerformance",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 629.2540465701021,
+            "y": 197.65485835288086
+          },
+          "nodeIndex": "LeagueSummary",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2890.6077011392467,
+            "y": 490.04429148392444
+          },
+          "nodeIndex": "Methods",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3174.6077011392467,
+            "y": 552.04429148392444
+          },
+          "nodeIndex": "PeakAge",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 356.30952669157443,
+            "y": 552.824197496657
+          },
+          "nodeIndex": "Players",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3458.6077011392467,
+            "y": 540.04429148392444
+          },
+          "nodeIndex": "Ranks",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.105335263897587,
+            "y": 345.08649358547382
+          },
+          "nodeIndex": "Scouting",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 40.0525547248832,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
