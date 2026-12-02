@@ -3,11 +3,11 @@
   "name": "v3f7780d6031b407c",
   "position": {
     "x": 15,
-    "y": 700,
-    "z": 10,
+    "y": 743,
+    "z": 5001,
     "height": 355,
     "width": 1570,
-    "tabOrder": 10
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "tableEx",
@@ -20,15 +20,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Scouting"
+                      "Entity": "Players"
                     }
                   },
-                  "Property": "player_name"
+                  "Property": "name"
                 }
               },
-              "queryRef": "Scouting.player_name",
-              "nativeQueryRef": "player_name",
-              "active": true
+              "queryRef": "Players.name",
+              "nativeQueryRef": "name",
+              "active": true,
+              "displayName": "player_name"
             },
             {
               "field": {
@@ -265,149 +266,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "d4487d3ba1d8773769e3",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Scouting"
-              }
-            },
-            "Property": "player_name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "8129028dcde26f94e9e1",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Scouting"
-              }
-            },
-            "Property": "season_analysis"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "fa76e9c6476403e372bf",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Scouting"
-              }
-            },
-            "Property": "League_Name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "cc85d5300a65ee8a8d88",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Scouting"
-              }
-            },
-            "Property": "position"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "b1f2a1c693d338a9dabe",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Scouting"
-              }
-            },
-            "Property": "Age_At_Valuation"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "ea91392d6bfe625b4f37",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Scouting"
-              }
-            },
-            "Property": "Total_Minutes"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "aba4adf7a283aaeecde4",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Scouting"
-              }
-            },
-            "Property": "Total_Goals"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "a075dd17071212c7b8a2",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Scouting"
-              }
-            },
-            "Property": "Goals_Per_90"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "b2bc218e264eefdfd46c",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Scouting"
-              }
-            },
-            "Property": "Market_Value_EUR"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "4cc36ef04b65d0c36a92",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Scouting"
-              }
-            },
-            "Property": "Goals_Per_EUR1M"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

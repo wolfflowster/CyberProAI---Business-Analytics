@@ -3,11 +3,11 @@
   "name": "v8c2fdf6cf99d4230",
   "position": {
     "x": 15,
-    "y": 920,
-    "z": 20,
+    "y": 958,
+    "z": 11001,
     "height": 130,
     "width": 1570,
-    "tabOrder": 20
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "textbox",
@@ -21,10 +21,10 @@
                   {
                     "value": "BUDGET DECISION  |  20% allocated to primary target at estimated value",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "18pt",
-                      "fontWeight": "bold",
-                      "color": "#132A42"
+                      "color": "#132a42"
                     }
                   }
                 ]
@@ -36,8 +36,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "16pt",
-                      "fontWeight": "normal",
-                      "color": "#132A42"
+                      "color": "#132a42"
                     }
                   }
                 ]
@@ -49,8 +48,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "16pt",
-                      "fontWeight": "normal",
-                      "color": "#132A42"
+                      "color": "#132a42"
                     }
                   }
                 ]

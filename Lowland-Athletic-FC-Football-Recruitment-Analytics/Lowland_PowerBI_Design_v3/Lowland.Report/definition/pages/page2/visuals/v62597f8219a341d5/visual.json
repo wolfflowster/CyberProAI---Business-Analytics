@@ -3,11 +3,11 @@
   "name": "v62597f8219a341d5",
   "position": {
     "x": 541,
-    "y": 120,
-    "z": 10,
+    "y": 163,
+    "z": 10001,
     "height": 95,
     "width": 250,
-    "tabOrder": 10
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "slicer",
@@ -163,23 +163,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "7be6a102b6a00dae4b08",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Scouting"
-              }
-            },
-            "Property": "position"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

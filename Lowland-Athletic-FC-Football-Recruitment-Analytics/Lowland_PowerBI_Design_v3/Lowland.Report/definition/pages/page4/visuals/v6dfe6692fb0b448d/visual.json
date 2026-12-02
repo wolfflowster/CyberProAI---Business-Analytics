@@ -3,11 +3,11 @@
   "name": "v6dfe6692fb0b448d",
   "position": {
     "x": 15,
-    "y": 1020,
-    "z": 10,
+    "y": 1063,
+    "z": 4001,
     "height": 410,
     "width": 1570,
-    "tabOrder": 10
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "tableEx",
@@ -35,13 +35,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Candidates"
+                      "Entity": "Players"
                     }
                   },
                   "Property": "name"
                 }
               },
-              "queryRef": "Candidates.name",
+              "queryRef": "Players.name",
               "nativeQueryRef": "name",
               "active": true
             },
@@ -220,107 +220,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "8e76ad00feeaf05e2cf2",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Candidates"
-              }
-            },
-            "Property": "Overall_Rank"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "8b40600a51ab1132a756",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Candidates"
-              }
-            },
-            "Property": "name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "c3a7eb8a3a8d176df3ff",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Candidates"
-              }
-            },
-            "Property": "Recommendation"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "806edee59994a032c4d4",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Candidates"
-              }
-            },
-            "Property": "Total_Goals"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "5b1a760175d536831e08",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Candidates"
-              }
-            },
-            "Property": "Age"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "5c817c0198cd569da9e0",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Candidates"
-              }
-            },
-            "Property": "Market_Value_EUR_M"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "2dbe5c31f62a106ed887",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Candidates"
-              }
-            },
-            "Property": "Remaining_Budget_EUR_M"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

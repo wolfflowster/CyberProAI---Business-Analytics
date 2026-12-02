@@ -4,10 +4,10 @@
   "position": {
     "x": 15,
     "y": 65,
-    "z": 1,
+    "z": 1001,
     "height": 42,
     "width": 1570,
-    "tabOrder": 1
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -41,7 +41,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

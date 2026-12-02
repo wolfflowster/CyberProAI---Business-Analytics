@@ -3,11 +3,11 @@
   "name": "vd9eb4be0ede84440",
   "position": {
     "x": 278,
-    "y": 125,
-    "z": 10,
+    "y": 163,
+    "z": 9001,
     "height": 125,
     "width": 250,
-    "tabOrder": 10
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "card",
@@ -33,6 +33,21 @@
           ]
         }
       }
+    },
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -129,39 +144,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "objects": {
-      "categoryLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "cd5705be3a36a67713bf",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Budget"
-              }
-            },
-            "Property": "Eligible Players"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
+    "drillFilterOtherVisuals": true
   }
 }

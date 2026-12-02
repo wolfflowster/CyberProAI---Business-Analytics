@@ -3,11 +3,11 @@
   "name": "v70232e24cf7341bb",
   "position": {
     "x": 15,
-    "y": 120,
-    "z": 10,
+    "y": 163,
+    "z": 5001,
     "height": 95,
     "width": 400,
-    "tabOrder": 10
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "slicer",
@@ -192,23 +192,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "20158ba1c99e26b8a617",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Candidates"
-              }
-            },
-            "Property": "Screening_Method"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

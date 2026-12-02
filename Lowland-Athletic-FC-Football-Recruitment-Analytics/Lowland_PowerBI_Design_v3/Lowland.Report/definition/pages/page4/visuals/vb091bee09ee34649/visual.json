@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "vb091bee09ee34649",
   "position": {
     "x": 15,
-    "y": 225,
-    "z": 10,
+    "y": 268,
+    "z": 6001,
     "height": 420,
     "width": 775,
-    "tabOrder": 10
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -20,14 +20,57 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Candidates"
+                      "Entity": "Players"
                     }
                   },
                   "Property": "name"
                 }
               },
-              "queryRef": "Candidates.name",
+              "queryRef": "Players.name",
               "nativeQueryRef": "name",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Candidates"
+                    }
+                  },
+                  "Property": "Pareto"
+                }
+              },
+              "queryRef": "Candidates.Pareto",
+              "nativeQueryRef": "Pareto",
+              "active": true
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Candidates"
+                        }
+                      },
+                      "Property": "Qualifying_Seasons"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Candidates.Qualifying_Seasons",
+              "nativeQueryRef": "Qualifying_Seasons",
               "active": true
             }
           ]
@@ -76,49 +119,6 @@
               },
               "queryRef": "Candidates.Goals_Per_90",
               "nativeQueryRef": "Goals_Per_90",
-              "active": true
-            }
-          ]
-        },
-        "Size": {
-          "projections": [
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Candidates"
-                        }
-                      },
-                      "Property": "Qualifying_Seasons"
-                    }
-                  },
-                  "Function": 4
-                }
-              },
-              "queryRef": "Candidates.Qualifying_Seasons",
-              "nativeQueryRef": "Qualifying_Seasons",
-              "active": true
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Candidates"
-                    }
-                  },
-                  "Property": "Pareto"
-                }
-              },
-              "queryRef": "Candidates.Pareto",
-              "nativeQueryRef": "Pareto",
               "active": true
             }
           ]

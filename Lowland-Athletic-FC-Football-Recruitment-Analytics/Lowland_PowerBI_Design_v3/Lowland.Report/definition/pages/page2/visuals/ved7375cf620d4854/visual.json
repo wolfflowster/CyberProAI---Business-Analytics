@@ -3,11 +3,11 @@
   "name": "ved7375cf620d4854",
   "position": {
     "x": 1330,
-    "y": 120,
-    "z": 10,
+    "y": 163,
+    "z": 14001,
     "height": 95,
     "width": 250,
-    "tabOrder": 10
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "slicer",
@@ -163,23 +163,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "40e2ab52e2fd9546c4b1",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Scouting"
-              }
-            },
-            "Property": "Total_Minutes"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

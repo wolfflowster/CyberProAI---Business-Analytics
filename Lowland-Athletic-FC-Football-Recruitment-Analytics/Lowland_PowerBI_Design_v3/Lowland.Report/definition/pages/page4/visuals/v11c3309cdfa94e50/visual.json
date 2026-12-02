@@ -3,11 +3,11 @@
   "name": "v11c3309cdfa94e50",
   "position": {
     "x": 430,
-    "y": 120,
-    "z": 10,
+    "y": 163,
+    "z": 2001,
     "height": 95,
     "width": 400,
-    "tabOrder": 10
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "slicer",
@@ -153,20 +153,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "6a75d74bae2e874a301a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Players"
-              }
-            },
-            "Property": "name"
-          }
-        },
-        "type": "Categorical"
-      },
       {
         "name": "221cb810b62a0a355acb",
         "field": {

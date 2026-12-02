@@ -3,11 +3,11 @@
   "name": "v244931bc68e24ba8",
   "position": {
     "x": 810,
-    "y": 700,
-    "z": 20,
+    "y": 738,
+    "z": 10001,
     "height": 205,
     "width": 380,
-    "tabOrder": 20
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "textbox",
@@ -21,10 +21,10 @@
                   {
                     "value": "IMMEDIATE IMPACT",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "19pt",
-                      "fontWeight": "bold",
-                      "color": "#132A42"
+                      "color": "#132a42"
                     }
                   }
                 ]
@@ -36,8 +36,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "17pt",
-                      "fontWeight": "normal",
-                      "color": "#132A42"
+                      "color": "#132a42"
                     }
                   }
                 ]
@@ -45,12 +44,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "28 goals  |  €25M",
+                    "value": "24 years | 28 goals  |  €25M",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "17pt",
-                      "fontWeight": "normal",
-                      "color": "#132A42"
+                      "color": "#132a42"
                     }
                   }
                 ]
@@ -62,8 +60,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "17pt",
-                      "fontWeight": "normal",
-                      "color": "#132A42"
+                      "color": "#132a42"
                     }
                   }
                 ]

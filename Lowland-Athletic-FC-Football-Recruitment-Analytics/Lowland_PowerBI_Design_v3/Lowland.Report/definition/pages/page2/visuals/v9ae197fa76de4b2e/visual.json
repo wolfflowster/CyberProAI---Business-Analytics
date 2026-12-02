@@ -3,11 +3,11 @@
   "name": "v9ae197fa76de4b2e",
   "position": {
     "x": 1067,
-    "y": 120,
-    "z": 10,
+    "y": 163,
+    "z": 12001,
     "height": 95,
     "width": 250,
-    "tabOrder": 10
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "slicer",
@@ -163,23 +163,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "dd1c5fcf99c4d70ed6b2",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Scouting"
-              }
-            },
-            "Property": "Market_Value_EUR"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

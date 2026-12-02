@@ -2,7 +2,7 @@
 
 ## Overview
 
-An interactive four-page recruitment analytics report supporting evidence-based player recruitment within a EUR 25 million budget. This is the final reporting version, developed from the analytical results of the Lowland Athletic FC Team 2 project and manually tested in Power BI Desktop.
+An interactive five-page recruitment analytics report supporting evidence-based player recruitment within a EUR 25 million budget. This is the final reporting version, developed from the analytical results of the Lowland Athletic FC Team 2 project and manually tested in Power BI Desktop.
 
 ## Project Structure
 
@@ -11,7 +11,9 @@ An interactive four-page recruitment analytics report supporting evidence-based 
 | `Lowland.pbip` | Power BI Project entry point |
 | `Lowland.Report/` | Report definitions and visualizations |
 | `Lowland.SemanticModel/` | Semantic model and calculations |
-| `Data/` | Prepared reporting CSV datasets |
+| `Data/` | Prepared reporting CSV datasets, including player profile inputs |
+| `DATA_SOURCES_PLAYER_PAGE.md` | Detailed player profile data-source documentation |
+| `Lowland_theme.json` | Report theme |
 
 The final PBIX report is stored in the parent project directory.
 
@@ -35,6 +37,10 @@ The report uses Import mode. The original analytical exports are retained separa
 | League & Age Analysis | League efficiency, adjusted valuations and age-related market value patterns |
 | Recruitment Strategy | Pareto efficiency, weighted rankings, sensitivity analysis and finalist performance history |
 
+| Player Profile & Performance History | Individual player statistics, seasonal performance, historical valuations and positional radar comparison |
+
+The fifth page requires selection of an individual player. A separate hidden drill-through page supports navigation to a selected player profile from recruitment visuals.
+
 ## Analytical Methodology
 
 Complex analytical calculations were performed in Python. Power BI provides dynamic aggregations, KPI updates, visualizations and interactive filtering through shared player and competition dimensions and independent summary tables.
@@ -43,16 +49,24 @@ The scouting dataset includes all playing positions, with a minimum of 900 minut
 
 Candidate rankings, Pareto classifications, sensitivity analysis and the executive recruitment recommendation are pre-calculated Python outputs. Report filters do not retrain or recalculate the underlying recruitment methodology.
 
+### Player profile scope
+
+The player profile extends exploration to all positions and recorded competitions, including national team matches. Recruitment screening and candidate rankings use club competition performance only. Consequently, player profile totals may differ from recruitment figures. The profile includes seasonal goals, assists, minutes, goal contributions per 90 minutes, historical market values and a radar comparison against the player’s position. The latest recorded valuation and the valuation at season end are distinct measures.
+
+See [player profile data sources](DATA_SOURCES_PLAYER_PAGE.md) for detailed source documentation.
+
 ## Validation
 
 The following functionality was manually tested in Power BI Desktop:
 
 - Data import and refresh.
-- Rendering of all four report pages.
+- Rendering of all five visible report pages.
 - Dropdown slicers and numerical range filters.
 - Dynamic KPI updates.
 - Player-specific filtering and finalist performance history.
 - Reset Filters buttons on the Player Performance & Value and Recruitment Strategy pages.
+- Individual player selection, profile visuals and radar chart.
+- Drill-through navigation to the selected player profile.
 - Report saving.
 
 A comprehensive independent audit of all DAX measures and model relationships was not performed.
@@ -68,6 +82,6 @@ A comprehensive independent audit of all DAX measures and model relationships wa
 ## Further Documentation
 
 - [Main project README](../README.md) — business objectives, analytical methodology and final recommendations.
-- [Dashboard screenshots](../Screenshots/) — report pages and semantic model.
+- [Dashboard screenshots](../Screenshots/) — report page screenshots.
 
 Refer to the main project Jupyter Notebook for the full analytical workflow and calculation methodology.

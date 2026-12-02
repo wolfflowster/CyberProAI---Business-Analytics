@@ -3,11 +3,11 @@
   "name": "v24d7d268cb544945",
   "position": {
     "x": 278,
-    "y": 120,
-    "z": 10,
+    "y": 163,
+    "z": 2001,
     "height": 95,
     "width": 250,
-    "tabOrder": 10
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "slicer",
@@ -158,23 +158,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "7e9788bc07abaf628276",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Scouting"
-              }
-            },
-            "Property": "League_Name"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

@@ -20,6 +20,24 @@
       "type": "RegisteredResources"
     }
   },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "RadarChart1446119667547"
+  ],
   "resourcePackages": [
     {
       "name": "SharedResources",
@@ -40,6 +58,11 @@
           "name": "Lowland_Athletic_FC15578771226108845.json",
           "path": "Lowland_Athletic_FC15578771226108845.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "lowland_header_banner20261201.png",
+          "path": "lowland_header_banner20261201.png",
+          "type": "Image"
         }
       ]
     }

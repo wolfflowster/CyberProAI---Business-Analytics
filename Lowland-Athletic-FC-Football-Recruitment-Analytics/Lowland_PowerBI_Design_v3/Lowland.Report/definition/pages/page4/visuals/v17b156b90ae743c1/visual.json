@@ -3,11 +3,11 @@
   "name": "v17b156b90ae743c1",
   "position": {
     "x": 805,
-    "y": 225,
-    "z": 10,
+    "y": 268,
+    "z": 3001,
     "height": 420,
     "width": 780,
-    "tabOrder": 10
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Candidates"
+                      "Entity": "Players"
                     }
                   },
                   "Property": "name"
                 }
               },
-              "queryRef": "Candidates.name",
+              "queryRef": "Players.name",
               "nativeQueryRef": "name",
               "active": true
             }
@@ -176,42 +176,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "3782c93ee765d4d3da4b",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Candidates"
-              }
-            },
-            "Property": "name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "043014d85ac2ec0677bc",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Candidates"
-                  }
-                },
-                "Property": "Overall_Score"
-              }
-            },
-            "Function": 4
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

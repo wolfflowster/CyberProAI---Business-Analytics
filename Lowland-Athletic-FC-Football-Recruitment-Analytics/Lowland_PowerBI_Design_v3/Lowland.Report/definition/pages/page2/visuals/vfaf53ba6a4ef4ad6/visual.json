@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "vfaf53ba6a4ef4ad6",
   "position": {
     "x": 15,
-    "y": 375,
-    "z": 10,
+    "y": 418,
+    "z": 15001,
     "height": 310,
     "width": 780,
-    "tabOrder": 10
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "scatterChart",

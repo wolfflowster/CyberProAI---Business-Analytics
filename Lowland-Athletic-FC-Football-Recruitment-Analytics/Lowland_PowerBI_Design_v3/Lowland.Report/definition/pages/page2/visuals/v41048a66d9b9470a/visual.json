@@ -3,11 +3,11 @@
   "name": "v41048a66d9b9470a",
   "position": {
     "x": 804,
-    "y": 120,
-    "z": 10,
+    "y": 163,
+    "z": 6001,
     "height": 95,
     "width": 250,
-    "tabOrder": 10
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "slicer",
@@ -163,23 +163,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "d95a8da81cd0576d72f7",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Scouting"
-              }
-            },
-            "Property": "Age_At_Valuation"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

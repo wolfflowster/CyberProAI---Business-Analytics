@@ -5,6 +5,13 @@ CyberProAI Data Analytics — Team 2 | 2026
 
 `Python` · `Pandas` · `Statistics` · `Power BI` · `DAX` · `Data Modeling`
 
+## Project Deliverables
+
+- [Executive Summary (PDF)](Deliverables/Lowland_Athletic_FC_Summary.pdf)
+- [Project Presentation (PDF)](Deliverables/Lowland_Athletic_FC_Presentation.pdf)
+- [Jupyter Notebook](Lowland_Athletic_FC.ipynb)
+- [Power BI Dashboard (PBIX)](Lowland_Athletic_FC.pbix)
+
 ## 1. Executive Summary
 
 Lowland Athletic FC is a fictional football club seeking to strengthen its attacking squad within a **€25 million recruitment budget**. The sporting ambition is to find an affordable striker capable of scoring 30 goals per season.
@@ -167,7 +174,7 @@ These figures use estimated market values and exclude wages, agent fees, and oth
 
 ## 8. Power BI Dashboard
 
-The interactive four-page report integrates the Python analysis with Power BI semantic modeling, dynamic measures, and filtering.
+The interactive five-page report integrates the Python analysis with Power BI semantic modeling, dynamic measures, and filtering.
 
 ### Page 1 — Executive Overview
 
@@ -191,21 +198,32 @@ Pareto-efficient candidates, weighted scores, sensitivity rankings, finalist sea
 
 ![Recruitment Strategy](Screenshots/04_Recruitment_Strategy.png)
 
+### Page 5 — Player Profile & Performance History
+
+Individual player exploration across all positions, including player details, seasonal performance, total minutes, goals, assists, goal contributions per 90 minutes, historical market valuations, and a radar chart comparing the selected player with the positional median. Drill-through enables player-specific investigation from the recruitment report.
+
+**Coverage note:** Player profiles include all recorded competitions, including national team matches, whereas recruitment screening uses club competitions only. Consequently, player-profile totals may differ from the recruitment metrics. Select an individual player to populate the profile visuals.
+
+![Player Profile and Performance History](Screenshots/05_Player_Profile_and_Performance_History.png)
+
 ### Semantic Model
 
 The model combines shared player and competition dimensions with detailed analytical tables and independent pre-aggregated reporting tables. Complex analytical calculations remain in Python, while Power BI supports dynamic aggregation and interactive exploration.
 
-![Power BI Semantic Model](Screenshots/05_PowerBI_Semantic_Model.png)
+The semantic model was extended to support individual player profiles, historical valuations, positional comparisons, and drill-through.
 
 ## 9. Project Structure
 
-Suggested repository layout, using the final report and screenshot filenames:
+Repository layout (selected files and directories):
 
 ```text
-Lowland-Athletic-FC/
+Lowland-Athletic-FC-Football-Recruitment-Analytics/
 ├── README.md
 ├── Lowland_Athletic_FC.ipynb
 ├── Lowland_Athletic_FC.pbix
+├── Deliverables/
+│   ├── Lowland_Athletic_FC_Summary.pdf
+│   └── Lowland_Athletic_FC_Presentation.pdf
 ├── PowerBI_Data/
 │   ├── Dimensions/
 │   ├── Executive_Overview/
@@ -217,13 +235,17 @@ Lowland-Athletic-FC/
 │   ├── Lowland.pbip
 │   ├── Lowland.Report/
 │   ├── Lowland.SemanticModel/
+│   ├── README.md
+│   ├── DATA_SOURCES_PLAYER_PAGE.md
 │   └── Data/
+│       ├── Player_Performance/
+│       └── Source/
 └── Screenshots/
     ├── 01_Executive_Overview.png
     ├── 02_Player_Performance_and_Value.png
     ├── 03_League_and_Age_Analysis.png
     ├── 04_Recruitment_Strategy.png
-    └── 05_PowerBI_Semantic_Model.png
+    └── 05_Player_Profile_and_Performance_History.png
 ```
 
 The notebook exports 41 analytical datasets (74.26 MB in the recorded run), an export manifest, and `PowerBI_Data.zip`. The final Power BI report uses a separate prepared reporting dataset in `Lowland_PowerBI_Design_v3/Data/`. The intermediate exports and final reporting tables are retained separately; the notebook alone does not regenerate the complete PBIP report.
@@ -254,14 +276,14 @@ The notebook exports 41 analytical datasets (74.26 MB in the recorded run), an e
 1. Open `Lowland_Athletic_FC.pbix` in Power BI Desktop for the saved report, or open `Lowland_PowerBI_Design_v3/Lowland.pbip` to work with the project source.
 2. To refresh the data, open Power Query and update the `DataFolder` parameter to the absolute path of the local `Lowland_PowerBI_Design_v3/Data/` directory.
 3. Select **Close & Apply**, then **Refresh**.
-4. Explore the four pages using the available slicers and Reset Filters buttons.
+4. Explore the five pages using the available slicers and Reset Filters buttons.
 
-The report uses Import mode. Keep the final reporting CSV files and PBIP project folders together when relocating the project.
+The report uses Import mode. The player profile opens without populated player-specific visuals until a player is selected. Keep the final reporting CSV files and PBIP project folders together when relocating the project.
 
 ## 11. Validation and Limitations
 
 - Data availability, identifiers, relationships, and analytical outputs were checked during notebook development.
-- Power BI import, rendering, slicers, dynamic KPIs, player-specific history filtering, and reset functionality were manually tested.
+- Power BI import, rendering, slicers, dynamic KPIs, player-specific history filtering, reset functionality, all five visible report pages, the player profile radar chart, and drill-through were manually tested in the updated PBIP project.
 - A comprehensive independent audit of all DAX measures and model relationships was not conducted.
 - Competition coverage, valuation freshness, historical data availability, and limited player histories constrain comparisons.
 - Observational associations and adjusted valuation differences do not establish causality or guarantee transfer savings.

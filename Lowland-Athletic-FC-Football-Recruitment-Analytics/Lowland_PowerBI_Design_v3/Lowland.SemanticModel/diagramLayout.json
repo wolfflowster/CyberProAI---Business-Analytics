@@ -223,6 +223,110 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3692.6077011392467,
+            "y": 490.04429148392455
+          },
+          "nodeIndex": "Appearances",
+          "nodeLineageTag": "533c410a-63c2-4cd2-9fbb-f48d127b95b7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3976.6077011392467,
+            "y": 490.04429148392455
+          },
+          "nodeIndex": "LatestValuation",
+          "nodeLineageTag": "4761a671-2fcf-44fc-8b48-6d344d2cb11b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4260.6077011392463,
+            "y": 490.04429148392455
+          },
+          "nodeIndex": "OutputValue",
+          "nodeLineageTag": "e91300a1-69f8-4bc7-b64a-2f2d13d03e8f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4544.6077011392463,
+            "y": 490.04429148392455
+          },
+          "nodeIndex": "PlayerDetails",
+          "nodeLineageTag": "671ddde0-4f75-4dda-beac-d8740d7766f4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4828.6077011392463,
+            "y": 576.04429148392455
+          },
+          "nodeIndex": "ProfileRows",
+          "nodeLineageTag": "6725a2ec-6e86-47c0-b06c-abe2e3e6bfa0",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5112.6077011392463,
+            "y": 576.04429148392455
+          },
+          "nodeIndex": "RadarAxes",
+          "nodeLineageTag": "e313c3bf-b886-4ec4-9504-5c5f98499e5e",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5396.6077011392463,
+            "y": 490.04429148392455
+          },
+          "nodeIndex": "SeasonPerformance",
+          "nodeLineageTag": "0fad692c-cfcc-4b24-88c5-3affa42db672",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5680.6077011392463,
+            "y": 528.04429148392455
+          },
+          "nodeIndex": "ValueHistory",
+          "nodeLineageTag": "834868c5-56f2-49f4-9bc8-1bdafe7e5fec",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",
@@ -231,8 +335,49 @@
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,
       "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 161.20000076293945,
+            "y": 95
+          },
+          "nodeIndex": "Candidates",
+          "nodeLineageTag": "ac3c2648-3296-445f-a2e4-855da5b28a8c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 571.20000076293945,
+            "y": 107
+          },
+          "nodeIndex": "Players",
+          "nodeLineageTag": "ffb05db1-da56-4fcf-ad05-a260f831d7eb",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Layout 1",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
     }
   ],
-  "selectedDiagram": "All tables",
+  "selectedDiagram": "Layout 1",
   "defaultDiagram": "All tables"
 }

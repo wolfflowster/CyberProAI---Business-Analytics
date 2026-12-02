@@ -3,11 +3,11 @@
   "name": "v8d0cea5094ac4c17",
   "position": {
     "x": 15,
-    "y": 700,
-    "z": 20,
+    "y": 738,
+    "z": 12001,
     "height": 205,
     "width": 780,
-    "tabOrder": 20
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "textbox",
@@ -21,10 +21,10 @@
                   {
                     "value": "PRIMARY SCOUTING PRIORITY  |  Tawanda Maswanhise",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "22pt",
-                      "fontWeight": "bold",
-                      "color": "#FFFFFF"
+                      "color": "#ffffff"
                     }
                   }
                 ]
@@ -36,8 +36,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "20pt",
-                      "fontWeight": "normal",
-                      "color": "#FFFFFF"
+                      "color": "#ffffff"
                     }
                   }
                 ]
@@ -49,8 +48,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "20pt",
-                      "fontWeight": "normal",
-                      "color": "#FFFFFF"
+                      "color": "#ffffff"
                     }
                   }
                 ]
@@ -62,8 +60,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "20pt",
-                      "fontWeight": "normal",
-                      "color": "#FFFFFF"
+                      "color": "#ffffff"
                     }
                   }
                 ]

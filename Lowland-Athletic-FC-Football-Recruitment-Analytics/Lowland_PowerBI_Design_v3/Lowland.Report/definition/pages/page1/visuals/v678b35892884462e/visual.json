@@ -3,11 +3,11 @@
   "name": "v678b35892884462e",
   "position": {
     "x": 15,
-    "y": 125,
-    "z": 10,
+    "y": 163,
+    "z": 5001,
     "height": 125,
     "width": 250,
-    "tabOrder": 10
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "card",
@@ -33,6 +33,21 @@
           ]
         }
       }
+    },
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -129,39 +144,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "objects": {
-      "categoryLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "27a45904ada54c99e1fb",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Budget"
-              }
-            },
-            "Property": "Transfer Budget"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
+    "drillFilterOtherVisuals": true
   }
 }

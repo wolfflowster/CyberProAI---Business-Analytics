@@ -3,11 +3,11 @@
   "name": "ve92c7676dbc343c2",
   "position": {
     "x": 15,
-    "y": 120,
-    "z": 10,
+    "y": 163,
+    "z": 13001,
     "height": 95,
     "width": 250,
-    "tabOrder": 10
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "slicer",
@@ -158,23 +158,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "f56e01757efb44bf0738",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Scouting"
-              }
-            },
-            "Property": "season_analysis"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

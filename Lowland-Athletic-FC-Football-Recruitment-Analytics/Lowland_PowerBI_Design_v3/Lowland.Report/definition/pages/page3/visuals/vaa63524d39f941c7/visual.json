@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "vaa63524d39f941c7",
   "position": {
     "x": 810,
-    "y": 560,
-    "z": 10,
+    "y": 598,
+    "z": 5001,
     "height": 310,
     "width": 775,
-    "tabOrder": 10
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "lineChart",
@@ -32,6 +32,25 @@
             }
           ]
         },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AgeGrowth"
+                    }
+                  },
+                  "Property": "position"
+                }
+              },
+              "queryRef": "AgeGrowth.position",
+              "nativeQueryRef": "position",
+              "active": true
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -52,25 +71,6 @@
               },
               "queryRef": "AgeGrowth.Median_Annual_Change_Percent",
               "nativeQueryRef": "Median_Annual_Change_Percent",
-              "active": true
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "AgeGrowth"
-                    }
-                  },
-                  "Property": "position"
-                }
-              },
-              "queryRef": "AgeGrowth.position",
-              "nativeQueryRef": "position",
               "active": true
             }
           ]

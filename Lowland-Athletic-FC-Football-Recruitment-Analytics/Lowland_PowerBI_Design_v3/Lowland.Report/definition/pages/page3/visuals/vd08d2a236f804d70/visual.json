@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "vd08d2a236f804d70",
   "position": {
     "x": 15,
-    "y": 560,
-    "z": 10,
+    "y": 598,
+    "z": 6001,
     "height": 310,
     "width": 780,
-    "tabOrder": 10
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "lineChart",
@@ -32,6 +32,25 @@
             }
           ]
         },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AgeValue"
+                    }
+                  },
+                  "Property": "position"
+                }
+              },
+              "queryRef": "AgeValue.position",
+              "nativeQueryRef": "position",
+              "active": true
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -52,25 +71,6 @@
               },
               "queryRef": "AgeValue.Median_Market_Value_EUR",
               "nativeQueryRef": "Median_Market_Value_EUR",
-              "active": true
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "AgeValue"
-                    }
-                  },
-                  "Property": "position"
-                }
-              },
-              "queryRef": "AgeValue.position",
-              "nativeQueryRef": "position",
               "active": true
             }
           ]
